@@ -1,0 +1,545 @@
+#filmClub {
+  --fc-accent: #dcff42;
+  --fc-paper: #fff9e9;
+  --fc-edge: clamp(18px, 5vw, 112px);
+  --fc-circle: clamp(42px, 6.6vh, 58px);
+  --fc-ease: cubic-bezier(.22,.85,.23,1);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--fc-paper);
+  background: #021f1b;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-family: inherit;
+}
+
+#filmClub[open] {
+  animation: fc-reveal .28s both;
+}
+
+@keyframes fc-reveal {
+  from { opacity: 0; }
+}
+
+#filmClub::backdrop {
+  background: #021f1b;
+  backdrop-filter: none;
+}
+
+#filmClub .fc-shell {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(185px, 1fr) auto auto;
+  align-content: center;
+  gap: clamp(8px, 1.5vh, 20px);
+  height: 100%;
+  min-height: 455px;
+  padding-block: max(2.8vh, env(safe-area-inset-top)) max(3.4vh, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 39%, #267a5f 0, #0d5042 30%, transparent 67%),
+    linear-gradient(158deg, #073730, #021d19 78%);
+}
+
+#filmClub .fc-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 39%, transparent 0 25px, #d2fab919 25.4px 26.2px, transparent 26.7px 27px);
+  mask-image: radial-gradient(ellipse at 50% 39%, #000 20%, transparent 70%);
+}
+
+#filmClub button {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: none;
+  touch-action: manipulation;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+#filmClub button:focus-visible,
+#filmClub a:focus-visible {
+  outline: 3px solid #ffcb44;
+  outline-offset: 3px;
+}
+
+#filmClub svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+#filmClub .fc-bar,
+#filmClub .fc-caption,
+#filmClub .fc-index {
+  display: flex;
+  align-items: center;
+  margin-inline: max(var(--fc-edge), env(safe-area-inset-left))
+                 max(var(--fc-edge), env(safe-area-inset-right));
+}
+
+#filmClub .fc-bar { gap: 12px; }
+#filmClub .fc-paw { width: clamp(32px, 3.4vw, 50px); }
+#filmClub #filmHeading {
+  font-size: clamp(22px, 2.3vw, 38px);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  margin: 0;
+}
+
+#filmClub .fc-subtitle {
+  margin-left: 8px;
+  padding: 5px 0 5px 18px;
+  border-left: 1px solid #fff9e94f;
+  font: 700 12px/1.1 Arial, sans-serif;
+  letter-spacing: .18em;
+}
+
+#filmClub .fc-circle,
+#filmClub .fc-play,
+#filmClub .fc-return,
+#filmClub .fc-caption button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  font-weight: 800;
+  line-height: 1.2;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+#filmClub .fc-circle {
+  width: var(--fc-circle);
+  height: var(--fc-circle);
+  font-size: 18px;
+  border: 1px solid #fff9e95c;
+}
+
+#filmClub .fc-close { margin-left: auto; }
+#filmClub .fc-return { display: none; margin-left: auto; min-height: 40px; }
+#filmClub.fc-playing .fc-return { display: inline-flex; }
+#filmClub.fc-playing .fc-close { margin-left: 6px; }
+
+/* The stage sets its own scale. Cases have a little extra room for the disc and shadow. */
+#filmClub .fc-stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  container-type: size;
+}
+
+#filmClub .fc-rack {
+  --fc-size: min(43vw, 44vh);
+  --fc-size: min(45cqw, 82cqh, 680px);
+  --fc-spread: min(40vw, calc(var(--fc-size) * 1.32));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1450px;
+  transform: translate3d(var(--fc-drag, 0px), 0, 0);
+  transition: transform .45s var(--fc-ease);
+}
+#filmClub .fc-rack.fc-dragging { transition: none; }
+
+#filmClub .fc-cover {
+  --shift: 0px;
+  --yaw: 0deg;
+  --roll: 0deg;
+  --scale: 1;
+  position: absolute;
+  width: var(--fc-size);
+  height: calc(var(--fc-size) * .91);
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+  container-type: inline-size;
+  transition: transform .6s var(--fc-ease), opacity .35s, filter .3s;
+  transform: translateX(var(--shift)) rotateY(var(--yaw)) rotateZ(var(--roll)) scale(var(--scale));
+  outline-offset: 6px;
+}
+
+#filmClub .fc-cover[data-slot="center"] {
+  z-index: 3;
+  --shift: calc(var(--fc-size) * -.105);
+  --yaw: 6deg;
+  --roll: -4deg;
+}
+
+#filmClub .fc-cover[data-slot="prev"],
+#filmClub .fc-cover[data-slot="next"] {
+  z-index: 1;
+  --scale: .78;
+  opacity: .58;
+}
+
+#filmClub .fc-cover[data-slot="prev"] {
+  --shift: calc(-1 * var(--fc-spread));
+  --yaw: 31deg;
+  --roll: -8deg;
+}
+
+#filmClub .fc-cover[data-slot="next"] {
+  --shift: var(--fc-spread);
+  --yaw: -31deg;
+  --roll: 8deg;
+}
+
+#filmClub .fc-cover[data-slot="back"] {
+  --scale: .54;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s, transform .55s;
+}
+
+#filmClub .fc-cover::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  bottom: -9%;
+  width: 105%;
+  height: 9%;
+  background: radial-gradient(ellipse, #001b17aa, transparent 70%);
+  z-index: -1;
+}
+
+#filmClub .fc-disc {
+  position: absolute;
+  height: 96%;
+  aspect-ratio: 1;
+  top: 2%;
+  right: 3%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, #08291f 0 4%, #d5dad8 4.2% 4.9%, #07342d 5% 9%, transparent 9.2%),
+    radial-gradient(circle, var(--fc-ink) 0 22%, #193a34 22.3% 23%, transparent 23.2%),
+    repeating-radial-gradient(circle, transparent 0 2px, #072c2926 2.25px 2.75px, transparent 3px),
+    conic-gradient(from -18deg, #d2e4e1, #637f81, #b9c0ef, #ffd8cb, #f7ffb9, #aeffc9,
+      #6c959d, #e0e6f6, #faffff, #a2aba7, #86a5a9, #f9caff, #ffe3d0, #e0fbd2, #d2e4e1);
+  box-shadow: inset 0 0 0 1px #fff9, inset 0 0 0 4px #2d4e4980, 3px 6px 21px #00171180;
+  transition: transform .65s var(--fc-ease);
+  transform: translateX(0) rotate(-80deg);
+  pointer-events: none;
+}
+
+#filmClub .fc-cover[data-slot="center"] .fc-disc {
+  transform: translateX(36%) rotate(0);
+  transition-delay: .1s;
+}
+
+#filmClub .fc-case {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5%;
+  background: #103632;
+  border: 1px solid #d7f8eab3;
+  box-shadow: 0 4px 0 #46655d, -3px 8px 0 #182c2b, -8px 18px 28px #00171088;
+  pointer-events: none;
+}
+
+#filmClub .fc-case img {
+  display: block;
+  position: absolute;
+  top: 1%;
+  left: 7.5%;
+  height: 98%;
+  width: 91.5%;
+  object-fit: cover;
+}
+
+#filmClub .fc-case::before,
+#filmClub .fc-case::after,
+#filmClub .fc-edge {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#filmClub .fc-case::before {
+  background: repeating-linear-gradient(90deg, #3a504d 0 1px, #112d29 1px 3px);
+}
+
+#filmClub .fc-case::after {
+  background:
+    linear-gradient(116deg, transparent 0 28%, #fff2 29%, transparent 53%),
+    linear-gradient(0deg, #021f1bf7, #02201d80 18%, transparent 42%);
+  box-shadow: inset 0 0 0 3px #fff3, inset 0 0 12px 1px #002d2759;
+  background-size: 190% 100%, 100% 100%;
+  background-position: 80% 50%, 0 0;
+  transition: background-position .9s var(--fc-ease);
+}
+
+#filmClub .fc-edge {
+  z-index: 2;
+  width: 7.5%;
+  border-right: 2px solid #d7f8ea4d;
+  box-shadow: 2px 0 2px #041d194d;
+  background: linear-gradient(90deg, #f1fff650, transparent 25%, transparent 73%, #e6fffc26);
+}
+
+#filmClub .fc-title,
+#filmClub .fc-code {
+  position: absolute;
+  left: 13%;
+  z-index: 1;
+}
+
+#filmClub .fc-title {
+  bottom: 7%;
+  color: var(--fc-paper);
+  font-size: 10.5cqw;
+  font-weight: 1000;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-shadow: 0 1px 6px #04272080;
+}
+
+#filmClub .fc-code {
+  bottom: 23%;
+  padding: 1% 2%;
+  border-radius: 2px;
+  background: var(--fc-ink);
+  color: #042c25;
+  font: 900 3.2cqw/1.1 Arial, sans-serif;
+  letter-spacing: .1em;
+}
+
+#filmClub .fc-about {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(14px, 2.5vh, 27px);
+  padding-inline: 12px;
+}
+
+#filmClub .fc-description {
+  margin: 0;
+  font-size: clamp(15px, 1.3vw, 21px);
+  line-height: 1.55;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+#filmClub .fc-buttons {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+#filmClub .fc-play {
+  height: calc(var(--fc-circle) + 6px);
+  padding-inline: clamp(20px, 2.2vw, 38px);
+  background: var(--fc-accent);
+  color: #062e25;
+  font-size: clamp(16px, 1.35vw, 21px);
+  font-weight: 900;
+}
+#filmClub .fc-play svg { fill: currentColor; }
+#filmClub .fc-play span {
+  font: 700 .82em/1.25 Arial, sans-serif;
+  margin-left: 5px;
+  padding-left: 12px;
+  border-left: 1px solid #062e2573;
+}
+
+#filmClub .fc-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(10px, 1.7vh, 24px);
+  gap: clamp(8px, 2vw, 36px);
+}
+
+#filmClub .fc-track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(6px, 1vw, 20px);
+  min-height: 44px;
+  padding-top: 8px;
+  font-size: clamp(14px, 1.22vw, 20px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #c3daca;
+  border-top: 2px solid #fff9e941;
+}
+
+#filmClub .fc-track[aria-pressed="true"] {
+  color: var(--fc-accent);
+  border-color: var(--fc-accent);
+}
+
+#filmClub .fc-num,
+#filmClub .fc-duration { font: 700 .82em/1 Arial, sans-serif; }
+#filmClub .fc-duration { margin-left: auto; opacity: .8; }
+
+/* A single player owns the audio and network stream. */
+#filmClub .fc-theater,
+#filmClub.fc-playing .fc-stage,
+#filmClub.fc-playing .fc-about { display: none; }
+#filmClub.fc-playing .fc-shell {
+  grid-template-rows: auto minmax(180px, 1fr) auto;
+  background: radial-gradient(ellipse at top, #0d342b, #011413 85%);
+}
+#filmClub.fc-playing .fc-shell::before { display: none; }
+#filmClub.fc-playing .fc-theater {
+  display: grid;
+  gap: 12px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+#filmClub .fc-projection {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+#filmClub video {
+  width: 100%;
+  height: 100%;
+  width: min(100cqw, 177.778cqh);
+  height: min(100cqh, 56.25cqw);
+  object-fit: contain;
+  background: #000;
+}
+#filmClub .fc-caption { gap: 14px; }
+#filmClub .fc-caption h3 {
+  margin: 0 auto 0 0;
+  font-size: clamp(18px, 2.1vw, 32px);
+  font-weight: 900;
+}
+#filmClub .fc-caption button {
+  font-size: 15px;
+  min-height: 43px;
+  padding-inline: 17px;
+  border: 1px solid #fff9e956;
+}
+#filmClub .fc-caption [data-fc="next"] {
+  background: var(--fc-accent);
+  color: #042c25;
+  border-color: transparent;
+}
+#filmClub .fc-error {
+  text-align: center;
+  line-height: 2;
+  font-weight: 700;
+}
+#filmClub .fc-error :is(a,button) {
+  display: block;
+  margin: 10px auto;
+  color: var(--fc-accent);
+  text-decoration: underline;
+}
+
+@media (hover:hover) {
+  #filmClub .fc-circle:hover,
+  #filmClub .fc-play:hover,
+  #filmClub .fc-caption button:hover {
+    background: var(--fc-paper);
+    color: #042c25;
+  }
+  #filmClub .fc-track:hover,
+  #filmClub .fc-return:hover { color: var(--fc-accent); }
+  #filmClub .fc-cover[data-slot="center"]:hover {
+    --yaw: -4deg;
+    --roll: -1deg;
+    --scale: 1.025;
+  }
+  #filmClub .fc-cover[data-slot="center"]:hover .fc-disc {
+    transform: translateX(42%) rotate(44deg);
+  }
+  #filmClub .fc-cover:hover .fc-case::after {
+    background-position: 0 50%, 0 0;
+  }
+  #filmClub .fc-cover:is([data-slot="prev"],[data-slot="next"]):hover {
+    --scale: .82;
+    opacity: .9;
+  }
+}
+
+@media (max-width: 950px) {
+  #filmClub .fc-duration { display: none; }
+  #filmClub .fc-track { justify-content: center; }
+}
+@media (max-aspect-ratio: 1/1) {
+  #filmClub .fc-rack { --fc-size: min(64cqw, 80cqh); --fc-spread: 66vw; }
+  #filmClub .fc-description { font-size: clamp(15px, 3.6vw, 20px); }
+  #filmClub.fc-playing .fc-theater {
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0;
+  }
+  #filmClub.fc-playing .fc-projection {
+    grid-row: 2;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  #filmClub .fc-caption { grid-row: 3; align-self: start; margin-top: 18px; }
+}
+@media (max-width: 650px) {
+  #filmClub .fc-shell { padding-top: max(14px, env(safe-area-inset-top)); }
+  #filmClub .fc-bar { gap: 8px; }
+  #filmClub .fc-subtitle { display: none; }
+  #filmClub .fc-return { font-size: 14px; gap: 3px; }
+  #filmClub .fc-index { gap: 6px; }
+  #filmClub .fc-track {
+    padding-top: 11px;
+    flex-direction: column;
+    gap: 5px;
+    font-size: clamp(11.5px, 3.15vw, 15px);
+  }
+  #filmClub .fc-num { font-size: 12px; }
+  #filmClub .fc-caption { gap: 7px; }
+  #filmClub .fc-caption button { font-size: 13px; padding-inline: 11px; gap: 4px; }
+}
+@media (max-width: 360px) {
+  #filmClub { --fc-edge: 11px; --fc-circle: 40px; }
+  #filmClub .fc-play { padding-inline: 17px; }
+  #filmClub .fc-caption button { padding-inline: 8px; }
+  #filmClub .fc-caption h3 { font-size: 16px; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #filmClub { --fc-circle: 35px; --fc-edge: 3.5vw; }
+  #filmClub .fc-shell {
+    min-height: 287px;
+    grid-template-rows: auto minmax(85px, 1fr) auto auto;
+    padding-block: max(7px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  #filmClub .fc-paw { width: 26px; }
+  #filmClub #filmHeading { font-size: 20px; }
+  #filmClub .fc-about { gap: 7px; }
+  #filmClub .fc-description { font-size: 13px; }
+  #filmClub .fc-index { margin-top: 4px; }
+  #filmClub .fc-track { min-height: 32px; padding-top: 5px; font-size: 13px; flex-direction: row; }
+  #filmClub .fc-num { display: none; }
+  #filmClub.fc-playing .fc-shell { grid-template-rows: auto minmax(140px, 1fr) auto; }
+  #filmClub.fc-playing .fc-theater { gap: 4px; }
+  #filmClub .fc-caption h3 { font-size: 16px; }
+  #filmClub .fc-caption button { min-height: 32px; font-size: 13px; }
+  #filmClub .fc-return { min-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #filmClub[open], #filmClub *, #filmClub *::after { animation: none; transition: none; }
+}
