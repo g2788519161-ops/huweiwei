@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>手机版 · 虎威威 · 绿水青山守护者</title>
-<meta name="theme-color" content="#073e34"><meta name="description" content="和虎威威一起穿过林海，寻找四枚巡护印章。"><link rel="icon" href="assets/paw.svg"><link rel="stylesheet" href="style.css?v=forest2">
+<meta name="theme-color" content="#073e34"><meta name="description" content="和虎威威一起穿过林海，寻找四枚巡护印章。"><link rel="icon" href="assets/paw.svg"><link rel="stylesheet" href="style.css?v=forest3">
 <link rel="preload" as="image" href="assets/lookout-compact.webp" media="(max-width:780px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/lookout.webp" media="(min-width:781px)" fetchpriority="high">
 <style>.phone-wall{display:none}@media (min-aspect-ratio:1001/1000) and (min-width:780px){.phone-wall{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:9vw;z-index:50;background:linear-gradient(90deg,#001f1adc,#073e348c),url("assets/sky.webp") 50% 40%/cover}.phone-wall h2{margin:24px 0;font-size:3rem}.phone-wall p{font-size:1.25rem;line-height:1.8}.phone-wall a{display:inline-block;margin-top:32px;padding:14px 25px;border-radius:30px;background:var(--lime);color:var(--green);font-weight:800}.phone-wall iframe{height:min(94vh,940px);width:min(44vh,446px);border:6px solid #10201d;border-radius:34px;box-shadow:0 22px 67px #001814a8}}@media (max-aspect-ratio:1/1),(max-width:779px){.phone-wall iframe{display:none}}</style></head><body><div class="phone-wall"><div><img src="assets/logo.svg" width="186" alt="虎威威"><h2>手机竖版</h2><p>用指尖探索四个巡护站，<br>跟着虎威威走进山林。</p><a href="./">打开电脑横版</a></div><iframe title="虎威威手机竖版" allow="fullscreen;autoplay" allowfullscreen></iframe></div>
@@ -31,5 +31,5 @@
 </main>
 <dialog id="dialog" aria-labelledby="panelTitle"><button id="dismiss" class="round" data-do="close" aria-label="关闭"><svg><use href="#x"/></svg></button><div id="panel"></div></dialog>
 <div id="notice" role="status"></div>
-<script src="app.js?v=forest2"></script>
+<script src="app.js?v=forest3"></script>
 <script>const mode=matchMedia('(min-aspect-ratio:1001/1000) and (min-width:780px)');function wall(){const box=document.querySelector('.phone-wall iframe');if(mode.matches){box.src='./'+location.hash;document.querySelector('#world').inert=true}else{box.removeAttribute('src');document.querySelector('#world').inert=false}}mode.addEventListener('change',wall);wall()</script></body></html>

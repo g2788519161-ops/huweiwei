@@ -199,7 +199,7 @@ const route=[
  ['camp','星空营地','虎威威与小朋友在星空下露营','NIGHT CAMP',35,33,'星光作伴','不点篝火，也能照亮营地。','寻找营灯'],
  ['fire','消防一线','虎威威穿着战训服执行任务','FOREST CREW',66,67,'致敬守护者','戴上头盔，我又多了一身装备。','认认装备']
 ];
-const faces=['wave','laugh','roger','cheer','thanks','hmph','morning','night'],moods=['你好呀','哈哈哈','收到','加油','谢谢你','哼','早上好','晚安'],prints=['巡山汇报','空中巡护','防火宣传','森林消防'],sentences=['山路绕过小屋，巡护员的对讲机响了。','跟着无人机的视角，从树梢看见整座山。','小小扩音器，把防火提醒送到林间。','每一次平安归来，都值得庆祝。'];
+const faces=['wave','laugh','roger','cheer','thanks','hmph','morning','night','meal','yummy','protect','patrolling','teach','nosmoke','flammable','nofire','alert','duty'],moods=['你好呀','哈哈哈','收到','加油','谢谢你','哼','早上好','晚安','沉浸式干饭','真香','守护森林','巡逻中','防火科普','禁止吸烟','禁止易燃物','火源不进山','发现火情','坚守一线'],prints=['巡山汇报','空中巡护','防火宣传','森林消防'],sentences=['山路绕过小屋，巡护员的对讲机响了。','跟着无人机的视角，从树梢看见整座山。','小小扩音器，把防火提醒送到林间。','每一次平安归来，都值得庆祝。'];
 const iconPaths=['M8 20h32v20H8z M17 20v-7q0-4 4-4h6q4 0 4 4v7 M8 29h32 M18 28v5m12-5v5','M4 34 14 12l10 17 7-12 13 22H4Z M11 19l6 1','M12 14h24l-3 23H15z M12 39h24 M20 14V9a4 4 0 0 1 8 0v5 M24 22v8m-4-4h8','M5 19q16-6 38 0l-4 13q-9 6-15-1-7 7-15 1z M10 22h28 M4 22v4m40-4v4'];
 let index=0,face=-1,marks=[],feedbackTimer,change=0,prev=0,pointer,lock=false;
 try{marks=JSON.parse(localStorage.getItem('hww-patrol-1')||'[]').filter(v=>[1,2,3,4].includes(v))}catch{}
@@ -218,7 +218,7 @@ function mapbar(){
 function modal(html){panel.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dismiss').focus({preventScroll:true});bubble.pause()}
 function closePanel(){dlg.close();panel.replaceChildren();lock=false}
 dlg.addEventListener('cancel',e=>{e.preventDefault();closePanel()});dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
-function theatre(n=0){modal(head('EXPRESSION STUDIO','虎威威的表情剧场','选一个心情，看看虎威威怎么回应。')+'<div class="theatre"><button class="screen" data-do="replay" aria-label="重播"><video playsinline muted poster="assets/'+faces[n]+'.webp" src="assets/'+faces[n]+'.mp4"></video><span>重播</span></button><div class="emotes">'+faces.map((id,j)=>button('<img src="assets/'+id+'.webp" alt="">'+moods[j],'face','emotion'+(n===j?' selected':''),j)).join('')+'</div></div>');play($('.screen video'))}
+
 function gallery(){modal(head('FLOATING ISLANDS','森林浮岛画廊','轻触一座岛，看看虎威威今天去了哪里。')+'<div class="islands">'+prints.map((t,i)=>button('<img src="assets/poster'+i+'.webp" alt=""><b>'+t+'</b>','print','print',i)).join('')+'</div>')}
 function poster(n){modal('<div class="fullArt"><img src="assets/poster'+n+'.webp" alt="'+prints[n]+'"><div>'+head('FOREST PATROL',prints[n],sentences[n])+button('下一张','print','more',(n+1)%4)+button('回到画廊','gallery','more light')+'</div></div>')}
 function pass(){modal(head('PATROL PASSPORT','我的巡护印章','已经收集 '+marks.length+' 枚。'+(marks.length===4?'四站任务全部完成，给自己留张纪念卡吧。':'点击印章前往对应的巡护站点。'))+'<div class="stamps">'+route.slice(1).map((r,i)=>button(stamp(i+1)+r[1]+'<small>'+(marks.includes(i+1)?'已收集':'待探索')+'</small>','jump',marks.includes(i+1)?'earned':'unearned',i+1)).join('')+'</div><div class="panelBottom">'+button(marks.length===4?'制作纪念卡':'去下一站','next')+button('回到瞭望塔','home','more light')+button('重玩巡护','restart','more light')+'</div>')}
@@ -324,6 +324,7 @@ function resetPatrol() {
 }
 
 const modules = {
+  theatre: ['HWWFaces','表情剧场'],
   manual: ['HWWManual', '交互手册'],
   cinema: ['HWWCinema', '短片剧场'],
   wardrobe: ['HWWWardrobe', '角色换装'],
@@ -338,9 +339,9 @@ function loadPart(name, extension) {
     const node = document.createElement(isStyle ? 'link' : 'script');
     if (isStyle) {
       node.rel = 'stylesheet';
-      node.href = id + '?v=forest2';
+      node.href = id + '?v=forest3';
     } else {
-      node.src = id + '?v=forest2';
+      node.src = id + '?v=forest3';
     }
     node.onload = resolve;
     node.onerror = () => {
@@ -371,7 +372,7 @@ async function openSection(name, number) {
   if (dlg.open) closePanel();
   if (name === 'home') return go(0);
   if (name === 'gallery') return Number.isInteger(number) ? poster(number) : gallery();
-  if (name === 'theatre') return theatre(number || 0);
+
   if (!Object.hasOwn(modules, name)) return;
   const [key, title] = modules[name];
   bubble.pause();
@@ -402,10 +403,10 @@ async function openSection(name, number) {
 window.openHWW = openSection;
 function openFromLink() {
   const [name, part] = location.hash.slice(1).split('/');
-  if (!Object.hasOwn(modules, name) && !['home', 'theatre', 'gallery'].includes(name)) return;
+  if (!Object.hasOwn(modules, name) && !['home', 'gallery'].includes(name)) return;
   if (world.inert) return;
   for (const active of document.querySelectorAll('dialog[open]')) active.close();
-  const target = name === 'manual' ? part : (/^[0-3]$/.test(part) ? Number(part) : undefined);
+  const target = name === 'manual' ? part : ((name==='theatre'?/^(?:[0-9]|1[0-7])$/:/^[0-3]$/).test(part) ? Number(part) : undefined);
   openSection(name, target);
 }
 window.addEventListener('hashchange', openFromLink);
@@ -428,15 +429,9 @@ document.addEventListener('click', e => {
       return;
     }
     case 'close': return closePanel();
-    case 'face': return theatre(n);
     case 'print': return poster(n);
     case 'pass': return pass();
     case 'hello': return answer((face + 1) % faces.length);
-    case 'replay': {
-      const video = $('.screen video');
-      video.currentTime = 0;
-      return play(video);
-    }
     case 'task': return task();
     case 'hit': return hit();
     case 'pick':

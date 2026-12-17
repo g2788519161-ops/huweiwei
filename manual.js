@@ -384,15 +384,14 @@
     } else if (n === 25 || n === 26) {
       const stills = '点赞 真棒 加油 谢谢 收到 干饭 晚安 平安归来 守护森林 巡山中 防火有我 使命必达 注意防火 禁止野外用火 发现火情 及时报告'.split(' ');
       const animated = '你好 早上好 收到 感谢 加油 晚安 哈哈哈 哼 沉浸式干饭 真香 守护森林 巡逻中 防火科普 禁止吸烟 禁止易燃物 火源不进山 发现火情 坚守一线'.split(' ');
-      const faces = ['你好', '哈哈哈', '收到', '加油', '感谢', '哼', '早上好', '晚安'];
+      const faceOrder = [0,6,2,4,3,7,1,5,8,9,10,11,12,13,14,15,16,17];
       (n === 25 ? stills : animated).forEach((name, i) => {
         if (n === 25) return inspect(name, 76 + i % 8 * 182, 256 + Math.floor(i / 8) * 331, 167, 223, 3.5);
         const x = 310 + i % 6 * 203, y = 216 + Math.floor(i / 6) * 228;
-        const face = faces.indexOf(name);
-        if (face < 0) inspect(name, x, y, 175, 175, 3.5);
-        else hotspot('播放' + name, x, y, 175, 175, () => openFeature('theatre', face), 'vi-play');
+        const face = faceOrder[i];
+        hotspot('播放' + name, x, y, 175, 175, () => openFeature('theatre', face), 'vi-play');
       });
-      hint(n === 25 ? '轻点表情放大' : '带播放标记的表情可点播');
+      hint(n === 25 ? '轻点表情放大' : '轻点任一表情，播放动画');
       link('表情剧场', 'theatre');
     } else if (n === 27) {
       ['防火检查员', '防火宣传员', '巡山护林员', '森林消防员'].forEach((name, i) => {
@@ -571,3 +570,4 @@
     }
   };
 })();
+
