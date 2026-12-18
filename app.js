@@ -339,9 +339,9 @@ function loadPart(name, extension) {
     const node = document.createElement(isStyle ? 'link' : 'script');
     if (isStyle) {
       node.rel = 'stylesheet';
-      node.href = id + '?v=forest3';
+      node.href = id + '?v=forest5';
     } else {
-      node.src = id + '?v=forest3';
+      node.src = id + '?v=forest5';
     }
     node.onload = resolve;
     node.onerror = () => {
@@ -365,7 +365,7 @@ waitBox.onclick = event => {
   waitBox.close();
 };
 function moduleLoad(name) {
-  return Promise.all([loadPart(name, 'css'), loadPart(name, 'js')]);
+  return Promise.all([loadPart(name, 'css'), loadPart(name, 'js'), name === 'wardrobe' ? loadPart('three','js') : null]);
 }
 async function openSection(name, number) {
   const ticket = ++pendingView;
@@ -506,6 +506,7 @@ scenery.addEventListener('error', () => {
 world.dataset.scene = '0';
 render();
 window.addEventListener('DOMContentLoaded', openFromLink);
+
 
 'use strict';
 (()=>{

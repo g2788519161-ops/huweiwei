@@ -2,24 +2,263 @@
   'use strict';
 
   const chapters = [
-    ['序', '封面与目录', 1], ['A', '形象档案', 3], ['B', '识别标记', 11],
-    ['C', '视觉语言', 17], ['D', '表情与影像', 25], ['E', '公益传播', 28],
-    ['F', '应用设计', 34], ['G', '使用指南', 46]
+    ['序', '封面与目录', 1], ['A', '形象档案', 3], ['B', '识别标记', 12],
+    ['C', '视觉语言', 18], ['D', '表情与影像', 25], ['E', '公益传播', 28],
+    ['F', '应用设计', 34], ['G', '使用指南', 49]
   ];
-  const names = [
-    '封面', '手册导览', '守护者的约定', '识别特征', '常态三视图', '火情三视图',
-    '战训服三视图', '比例与留白', '动作谱系', '形象使用', '掌心松树', '中文标准字',
-    '组合标记', '保护空间与最小尺寸', '色彩版本', '标记使用禁例', '版面色彩',
-    '常态色谱', '火情色谱', '字体层级', '三道虎纹', '连续纹样', '公共图标',
-    '版式网格', '静态表情', '动态表情', '角色短片', '入山检查', '林间巡护',
-    '营地宣传', '森林消防', '浮岛海报', '海报联展', '入山提示牌', '步道导视',
-    '办公文具', '工作证件', '巡护手记', '自然教育', '活动包装', '帆布袋',
-    '志愿者服装', '移动端传播', '社交媒体', '视频包装', '应用索引', '制作与核验', '封底'
-  ];
-  // Printed folios survive the addition of 43A between 43 and 44.
-  const pageCode = n => String(n).toUpperCase().padStart(2, '0');
-  const pages = names.map((name, index) => ({name, code: pageCode(index + 1)}));
-  pages.splice(43, 0, {name: '森林巡护交互网站', code: '43A'});
+  const pages = [
+ {
+  "id": 1,
+  "name": "封面",
+  "code": "01"
+ },
+ {
+  "id": 2,
+  "name": "手册导览",
+  "code": "02"
+ },
+ {
+  "id": 49,
+  "name": "创作路径",
+  "code": "03"
+ },
+ {
+  "id": 3,
+  "name": "守护者的约定",
+  "code": "04"
+ },
+ {
+  "id": 4,
+  "name": "识别特征",
+  "code": "05"
+ },
+ {
+  "id": 5,
+  "name": "常态三视图",
+  "code": "06"
+ },
+ {
+  "id": 6,
+  "name": "火情三视图",
+  "code": "07"
+ },
+ {
+  "id": 7,
+  "name": "消防服三视图",
+  "code": "08"
+ },
+ {
+  "id": 8,
+  "name": "比例与留白",
+  "code": "09"
+ },
+ {
+  "id": 9,
+  "name": "动作谱系",
+  "code": "10"
+ },
+ {
+  "id": 10,
+  "name": "形象使用",
+  "code": "11"
+ },
+ {
+  "id": 11,
+  "name": "掌心松树",
+  "code": "12"
+ },
+ {
+  "id": 12,
+  "name": "中文标准字",
+  "code": "13"
+ },
+ {
+  "id": 13,
+  "name": "组合标记",
+  "code": "14"
+ },
+ {
+  "id": 14,
+  "name": "保护空间与最小尺寸",
+  "code": "15"
+ },
+ {
+  "id": 15,
+  "name": "色彩版本",
+  "code": "16"
+ },
+ {
+  "id": 16,
+  "name": "标记使用禁例",
+  "code": "17"
+ },
+ {
+  "id": 17,
+  "name": "版面色彩",
+  "code": "18"
+ },
+ {
+  "id": 18,
+  "name": "常态色谱",
+  "code": "19"
+ },
+ {
+  "id": 19,
+  "name": "火情色谱",
+  "code": "20"
+ },
+ {
+  "id": 21,
+  "name": "三道虎纹",
+  "code": "21"
+ },
+ {
+  "id": 22,
+  "name": "连续纹样",
+  "code": "22"
+ },
+ {
+  "id": 23,
+  "name": "公共图标",
+  "code": "23"
+ },
+ {
+  "id": 24,
+  "name": "版式网格",
+  "code": "24"
+ },
+ {
+  "id": 25,
+  "name": "静态表情",
+  "code": "25"
+ },
+ {
+  "id": 26,
+  "name": "动态表情",
+  "code": "26"
+ },
+ {
+  "id": 27,
+  "name": "角色短片",
+  "code": "27"
+ },
+ {
+  "id": 28,
+  "name": "入山检查",
+  "code": "28"
+ },
+ {
+  "id": 29,
+  "name": "林间巡护",
+  "code": "29"
+ },
+ {
+  "id": 30,
+  "name": "营地宣传",
+  "code": "30"
+ },
+ {
+  "id": 31,
+  "name": "森林消防",
+  "code": "31"
+ },
+ {
+  "id": 32,
+  "name": "浮岛海报",
+  "code": "32"
+ },
+ {
+  "id": 33,
+  "name": "海报联展",
+  "code": "33"
+ },
+ {
+  "id": 34,
+  "name": "入山提示牌",
+  "code": "34"
+ },
+ {
+  "id": 35,
+  "name": "步道导视",
+  "code": "35"
+ },
+ {
+  "id": 36,
+  "name": "办公文具",
+  "code": "36"
+ },
+ {
+  "id": 37,
+  "name": "工作证件",
+  "code": "37"
+ },
+ {
+  "id": 38,
+  "name": "巡护手记",
+  "code": "38"
+ },
+ {
+  "id": 39,
+  "name": "自然教育",
+  "code": "39"
+ },
+ {
+  "id": 40,
+  "name": "活动包装",
+  "code": "40"
+ },
+ {
+  "id": 41,
+  "name": "帆布袋",
+  "code": "41"
+ },
+ {
+  "id": 42,
+  "name": "志愿者服装",
+  "code": "42"
+ },
+ {
+  "id": 43,
+  "name": "移动端传播",
+  "code": "43"
+ },
+ {
+  "id": 50,
+  "name": "森林巡护交互网站",
+  "code": "44"
+ },
+ {
+  "id": 44,
+  "name": "社交媒体",
+  "code": "45"
+ },
+ {
+  "id": 45,
+  "name": "视频包装",
+  "code": "46"
+ },
+ {
+  "id": 51,
+  "name": "收藏与随身系列",
+  "code": "47"
+ },
+ {
+  "id": 52,
+  "name": "生活办公系列",
+  "code": "48"
+ },
+ {
+  "id": 46,
+  "name": "应用索引",
+  "code": "49"
+ },
+ {
+  "id": 48,
+  "name": "封底",
+  "code": "50"
+ }
+];
+  const pageCode = n => n==="43A"?"44":String(n).padStart(2,"0");
   const labels = pages.map(page => page.code);
   const common = [
     ['虎纹棕', '#713C13'], ['暖奶白', '#FFF4E5'], ['晴空蓝', '#117DB8'],
@@ -175,7 +414,7 @@
     pages.forEach(({name, code}, index) => {
       const item = button(strip, '', () => showPage(index));
       const x = (index % 7) / 6 * 100;
-      const y = Math.floor(index / 7) / 6 * 100;
+      const y = Math.floor(index / 7) / 7 * 100;
       item.title = code + ' ' + name;
       item.setAttribute('aria-label', item.title);
       item.innerHTML = `<i style="background-position:${x}% ${y}%"></i><span>${code}<em>${name}</em></span>`;
@@ -209,7 +448,7 @@
     picture.draggable = false;
     picture.alt = '虎威威视觉识别手册 · ' + name;
     picture.decoding = 'async';
-    picture.src = `assets/vi/${code}.webp`;
+    picture.src = `assets/vi/${code}.webp?v=50`;
     art.append(picture);
     art.dataset.folio = code;
     art.style.backgroundPosition = strip.children[index].firstChild.style.backgroundPosition;
@@ -249,7 +488,7 @@
     };
     const region = hotspot(label, x, y, w, h, focus, 'vi-detail');
     const fragment = document.createElement('i');
-    fragment.style.backgroundImage = `url("assets/vi/${pages[current].code}.webp")`;
+    fragment.style.backgroundImage = `url("assets/vi/${pages[current].code}.webp?v=50")`;
     fragment.style.backgroundSize = `${160000 / w}% ${100000 / h}%`;
     fragment.style.backgroundPosition = `${100 * x / (1600 - w)}% ${100 * y / (1000 - h)}%`;
     region.append(fragment);
@@ -318,7 +557,7 @@
   }
 
   function pageFeatures(code) {
-    const n = Number(code);
+    const n = pages[current].id;
     function hint(text) {
       const note = document.createElement('span');
       note.textContent = text;
@@ -331,14 +570,13 @@
 
     if (n === 1) {
       button(tools, '翻开手册', () => jump(2), 'vi-link');
-      button(tools, '查看全部 49 页', () => overview(true));
+      button(tools, '查看全部 50 页', () => overview(true));
     } else if (n === 2) {
       chapters.slice(1).forEach(([, title, first], i) => {
         hotspot(title, 648, 176 + i * 106, 868, 105, () => jump(first));
       });
-      hotspot('森林巡护交互网站', 1247, 129, 275, 33, () => jump('43A'));
       hint('点击目录中的章节跳转');
-      button(tools, '交互网站 · 43A', () => jump('43A'));
+      button(tools, '交互网站 · 44', () => jump('43A'));
     } else if (n === 3) {
       link('走进巡护', 'home');
     } else if (n === 4) {
@@ -360,8 +598,8 @@
       hint('点选动作查看细节');
       link('角色换装', 'wardrobe');
     } else if (n === 11 || n === 12) {
-      button(tools, '查看组合方式', () => jump(13));
-      button(tools, '查看深浅底', () => jump(15));
+      button(tools, '查看组合方式', () => jump(14));
+      button(tools, '查看深浅底', () => jump(16));
     } else if (n === 13 || n === 14 || n === 15 || n === 16) {
       if (n === 13) {
         inspect('横式组合', 76, 224, 864, 527, 1.8);
@@ -372,7 +610,7 @@
           inspect(name, 78 + i % 2 * 728, 220 + Math.floor(i / 2) * 344, 715, 331, 2));
       }
       [13,14,15,16].forEach((first, i) => {
-        const option = button(tools, ['组合', '留白', '配色', '禁例'][i], () => jump(first));
+        const option = button(tools, ['组合', '留白', '配色', '禁例'][i], () => jump(first+1));
         option.setAttribute('aria-pressed', n === first);
       });
     } else if (palettes[n]) {
@@ -419,14 +657,14 @@
     } else if (n === 39) {
       function stamp() {
         const active = art.classList.toggle('vi-stamped');
-        stampButton.textContent = active ? '重新盖章' : '盖上第三枚章';
+        stampButton.textContent = active ? '重新盖章' : '点亮露营章';
         if (active) announce('无火露营 · 已盖章');
       }
       hotspot('无火露营盖章', 1247, 454, 150, 150, stamp, 'vi-stamp');
-      const stampButton = button(tools, '盖上第三枚章', stamp, 'vi-link');
+      const stampButton = button(tools, '点亮露营章', stamp, 'vi-link');
       link('参加巡护', 'home');
-    } else if (n === 43 || code === '43A') {
-      if (code === '43A') {
+    } else if (n === 43 || n === 50) {
+      if (n === 50) {
         hotspot('进入巡护主页', 1033, 366, 197, 238, () => openFeature('home'));
         const phone = hotspot('打开手机竖版', 1270, 366, 197, 238, () => location.assign('mobile.html'));
         phone.title = '打开手机竖版';
@@ -436,26 +674,20 @@
     } else if (n === 45) {
       link('观看巡山护林员', 'cinema', 2);
     } else if (n === 46) {
-      [[28,34], [29,35], [30,43], [31,27], [39,40], [37,42], [44,45]].forEach(([a,b], i) => {
+      [[28,34], [29,35], [30,43], [31,27], [39,40], [37,42], [45,46]].forEach(([a,b], i) => {
         const y = 302 + i * 84;
         hotspot('查看第 ' + a + ' 页', 78, y, 1356, 84, () => jump(a));
         hotspot('查看第 ' + b + ' 页', 1434, y, 89, 84, () => jump(b));
       });
       hint('点击表格右侧的页码跳转');
-    } else if (n === 47) {
-      const checklist = ['角色原稿', '标记与图案', '屏幕输出', '印刷与实物'];
-      function count() { return '已核验 ' + checks.size + ' / 4'; }
-      hint(count());
-      checklist.forEach((name, i) => {
-        const item = hotspot(name, 69, 240 + i * 166, 792, 141, () => {
-          if (checks.has(i)) checks.delete(i);
-          else checks.add(i);
-          item.setAttribute('aria-pressed', checks.has(i));
-          tools.firstChild.textContent = count();
-        }, 'vi-check');
-        item.setAttribute('aria-pressed', checks.has(i));
-      });
-      hint('点击条目进行核验');
+    } else if(n===49){
+      ['手绘线稿','矢量定色','三维造型'].forEach((t,i)=>button(tools,t,inspect(t,78+490*i,276,463,496,2)));
+    } else if(n===51||n===52){
+      const goods=n===51?['毛绒玩偶','周边手办','立体角色钥匙扣','消防帽钥匙扣']:['帆布袋','水杯','台历','角色 T 恤','角色签字笔','巡护款手机壳','加油款手机壳'];
+      goods.forEach((t,i)=>{
+        if(n===51)inspect(t,[78,564,1054,1054][i],i===3?558:243,464,i<2?548:231,2);
+        else inspect(t,i?511+(i-1)%3*342:78,i>3?558:243,i?320:410,i?231:548,2);
+      });hint('轻触周边，放大查看');
     } else if (n === 48) {
       button(tools, '回到封面', () => jump(1));
       link('返回巡护主页', 'home');

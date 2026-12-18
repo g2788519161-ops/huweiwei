@@ -6,7 +6,7 @@
     <div class="es-haze"></div>
     <div class="es-head"><strong><img src="assets/paw.svg" alt="">表情剧场</strong>
       <div class="es-tabs"><button data-group="0">全部 18</button><button data-group="1">日常互动</button><button data-group="2">森林防火</button></div>
-      <button data-act="close" aria-label="关闭表情剧场">×</button>
+      <div class="es-exits"><button data-act="home"><span aria-hidden="true">←</span> 返回主页</button><button data-act="close" aria-label="关闭表情剧场">×</button></div>
     </div>
     <div class="es-deck">
       <button data-act="prev" class="es-side"><img alt=""><span></span></button>
@@ -84,6 +84,20 @@
     const {act,group,id}=b.dataset;
     if(group!=null)filter(Number(group));
     if(id!=null)show(Number(id));
+    if(act==='home'){
+      root.close();
+      if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+      if(window.parent!==window){
+        try {
+          const outer=window.parent;
+          if(window.frameElement?.matches('.phone-wall iframe') && outer.location.hash)
+            outer.history.replaceState(outer.history.state,'',outer.location.pathname+outer.location.search);
+        } catch {}
+      }
+      window.openHWW('home');
+      document.querySelector('.brand').focus({preventScroll:true});
+      return;
+    }
     if(act==='close')root.close();
     if(act==='prev'||act==='next')advance(act==='prev'?-1:1);
     if(act==='play')pausePlay();

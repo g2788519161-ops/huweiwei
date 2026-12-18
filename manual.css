@@ -144,8 +144,8 @@
   height: 100%;
   width: 100%;
   overflow: hidden;
-  background: #184638 url("assets/vi/thumbs.webp") no-repeat;
-  background-size: 700% 700%;
+  background: #184638 url("assets/vi/thumbs.webp?v=50") no-repeat;
+  background-size: 700% 800%;
   box-shadow: 0 16px 50px #031c195e;
 }
 #viReader .vi-art > img {
@@ -249,8 +249,8 @@
   min-width: 0;
 }
 #viReader .vi-strip i {
-  background-image: url("assets/vi/thumbs.webp");
-  background-size: 700% 700%;
+  background-image: url("assets/vi/thumbs.webp?v=50");
+  background-size: 700% 800%;
   aspect-ratio: 8 / 5;
   width: 100%;
   border-radius: 3px;
@@ -488,3 +488,4 @@
   #viReader .vi-tools .vi-chip { min-width: 17px }
   #viReader .vi-tools .vi-chip::before { width: 15px; height: 15px }
 }
+

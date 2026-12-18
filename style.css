@@ -124,3 +124,19 @@ html{--edge:5.2vw}header{top:max(14px,env(safe-area-inset-top))}.brand span{disp
   #world .mission h1 {font-size:29px}
   #world .mission p {font-size:14px;margin-bottom:8px}
 }
+@media(max-aspect-ratio:1/1){
+#world header .brand span{display:block;width:3.5em;line-height:1.12;font-size:13px;text-align:left}
+#world header .brand small{display:none}
+#world header .brand{gap:4px}
+#world header .brand img{width:32px}
+}
+@media(max-width:405px) and (orientation:portrait){
+#world header .resetRoute svg{display:none}
+#world header .utilities{gap:3px}
+#world header .brand img{width:26px}
+#world header .brand span{font-size:12px}
+#world header .resetRoute,#world header #gyro{padding-inline:6px}
+}
+@media(max-width:350px) and (orientation:portrait){
+#world header .brand img,#world header #gyro svg{display:none}
+}

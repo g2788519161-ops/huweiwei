@@ -59,3 +59,22 @@
 #emotionStage .es-controls button,#emotionStage [data-act=close]{width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){#emotionStage button{transition:none}}
+.es-exits{display:flex;align-items:center;gap:10px}
+#emotionStage .es-exits [data-act=home]{display:flex;align-items:center;gap:6px;white-space:nowrap;background:var(--yellow);color:#073e34;border-radius:26px;min-height:44px;padding:0 16px}
+#emotionStage .es-exits [data-act=home]:hover{background:#f3ffab}
+.es-exits span{font-size:21px}
+@media(max-width:850px){
+.es-exits{gap:6px}
+#emotionStage .es-exits [data-act=home]{padding:0 11px;min-height:40px}
+}
+@media(max-width:850px) and (orientation:landscape){
+.es-head strong{display:none}
+.es-head{justify-content:flex-end}
+.es-head .es-tabs{left:2vw;translate:none}
+}
+@media(max-width:780px) and (orientation:landscape){
+#emotionStage .es-tabs button{padding:8px 7px;font-size:12px}
+}
+@media(max-width:350px){
+.es-head strong img{display:none}
+}

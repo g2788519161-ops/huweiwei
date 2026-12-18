@@ -1,29 +1,58 @@
-#fireGate{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;border-radius:0;background:linear-gradient(#00372c55,#002d27bb),url(assets/gate-compact.webp) 36% center/cover;color:var(--paper);text-align:center;user-select:none;overflow:auto}
-#fireGate button{font-weight:800;font-size:15px;padding:11px 15px;border-radius:40px;background:#ffffff25}
-#fireGate button:hover{background:#ffffff49}
-#fireGate .fg-wrap{display:flex;flex-direction:column;margin:auto;max-width:580px;height:100%;min-height:320px;padding:10px 14px}
-.fg-bar{display:flex;gap:8px;align-items:center;margin:0 0 10px;text-shadow:0 2px 6px #002a21}
-.fg-bar strong{margin-right:auto}
-.fg-road{flex:1;position:relative;touch-action:none;cursor:pointer;border-radius:26px;border:2px solid #fff5;background:linear-gradient(90deg,transparent 33%,#fff4 33%,#fff4 33.4%,transparent 33.4% 66.5%,#fff4 66.5% 66.9%,transparent 66.9%),#003e35bd;overflow:hidden}
-.fg-road:before,.fg-road:after{content:"";position:absolute;left:7%;top:20%;width:5px;height:5px;border-radius:50%;background:#f6ff87;box-shadow:0 0 12px 4px #d8f638aa,35vw 28vh 9px 2px #eeff78,12vw 42vh 6px 2px #effa83;animation:bob 1.7s infinite alternate}
-.fg-road:after{left:83%;top:63%;animation-delay:-1s}
-.fg-score{background:#00332b;padding:8px;font-weight:bold;font-size:14px}
-.fg-drop,.fg-box{position:absolute;translate:-50% 0;font-weight:900;z-index:1}
-.fg-drop{margin-top:0;width:min(23vw,12vh,100px);color:#073e34;border-radius:24px;background:#fff9e9;box-shadow:0 6px 12px #001a2055;padding:5px;font-size:clamp(12px,2vh,16px)}
-.fg-drop svg{display:block;height:min(8vh,16vw);margin:auto}
-.fg-box{bottom:3%;width:28%;padding:1.6vh 0;background:#d8f638;color:#073e34;border-radius:5px 5px 17px 17px;border-top:8px solid #fcffab;box-shadow:inset 0 -5px #95b737,0 6px 18px #001b17aa;transition:left .09s}
-.fg-tip{padding:11px 0;min-height:44px;font-weight:800;background:#00332b;border-radius:30px;margin-top:8px;font-size:14px}
-.fg-cover:not([hidden]){position:absolute;inset:0;display:flex;overflow:auto;padding:14px;background:#002e295c;backdrop-filter:blur(8px)}
-.fg-cover>div{margin:auto;width:min(100%,465px);background:#073e34;border:1px solid #ffffff40;padding:clamp(16px,4vh,42px) 12px;border-radius:30px;box-shadow:0 20px 80px #001b1777}
-.fg-cover small{color:#d8f638;letter-spacing:2px}
-#fireGate h2{font-size:clamp(26px,6vw,42px);margin:10px 0}
-.fg-cover p{line-height:1.8;font-size:clamp(13px,3.7vw,16px)}
-.fg-list{display:flex;justify-content:center;gap:3%}
-.fg-list div{width:26%;background:#fff9e9;color:#073e34;border-radius:20px;padding:10px 0;font-weight:bold;font-size:14px}
-.fg-list svg{display:block;width:72%;margin:0 auto 4px}
-#fireGate .fg-cover button{margin:3px;padding:13px clamp(10px,3vw,20px)}
-#fireGate .fg-cover button:first-of-type{background:#d8f638;color:#073e34}
-#fireGate svg{stroke:#13453d;stroke-width:3}
-#fireGate .fg-list svg{height:auto;max-height:10vh}
-#fireGate .fg-drop svg{width:100%}
-@media(max-height:480px){#fireGate .fg-cover>div{padding:10px}#fireGate h2,#fireGate p{margin:4px 0}.fg-list div{padding:3px 0}}
+#trailRescue{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;background:#0a362b center/cover;border:0;border-radius:0;color:#fff9ec;overflow:auto}
+#trailRescue[open]{display:flex;flex-direction:column}
+.rs-bar,.rs-line,.rs-bag,.rs-mission{display:flex;align-items:center;gap:10px}
+.rs-bar{padding:12px 4vw;background:#052e28e3}
+.rs-bar strong{margin-right:auto;letter-spacing:1px}
+#trailRescue button{border-radius:12px;padding:12px 16px;background:#e5ebd9;color:#073e34;font-weight:800;font-size:15px}
+#trailRescue button:hover{box-shadow:inset 0 0 0 2px #78a650}
+#trailRescue .rs-bar button{background:#ffffff1c;color:inherit}
+.rs-body{margin:auto;width:100%;padding:22px 5vw;display:flex;justify-content:center}
+.rs-paper,.rs-mission aside{width:min(100%,555px);padding:clamp(20px,3vw,42px);background:#fff9eb;color:#073e34;border-radius:24px;box-shadow:0 15px 42px #00171455;animation:pop .24s ease}
+.rs-intro{margin-left:38%}
+#trailRescue small{font-weight:bold;letter-spacing:2px;color:#a34610}
+#trailRescue h2{margin:12px 0;font-size:clamp(25px,3vw,42px);line-height:1.25}
+#trailRescue p{line-height:1.68;margin:10px 0 18px}
+#trailRescue .rs-main,#trailRescue .chosen{background:#073e34;color:#e3ff59}
+#trailRescue .rs-main{margin:12px 8px 0 0;padding:15px 21px}
+.rs-line,.rs-lesson{background:#ecf1d9;padding:15px;border-radius:12px;line-height:1.65;font-size:14px;font-weight:700}
+#trailRescue footer{position:static;margin-top:16px;font-size:12px;line-height:1.6;color:#476559}
+.rs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.rs-grid i{display:block;font:normal 32px 'Segoe UI Emoji',sans-serif;margin-bottom:6px}
+.rs-clock{float:right;color:#b24613;font-size:22px}
+.rs-msg{padding:12px 0;font-size:14px;color:#a4370f;font-weight:700;line-height:1.5}
+.rs-bag{gap:5px;flex-wrap:wrap;margin:9px 0}
+.rs-bag span{font-size:12px;border:1px dashed #759582;border-radius:8px;padding:7px}
+.rs-used{background:#d8f638;color:#073e34}
+.rs-mission{gap:20px;justify-content:center}
+.rs-mission aside{background:#052e28f5;color:white;width:min(38vw,428px);font-size:14px}
+#trailRescue aside small{color:#d8f638}
+#trailRescue h3{font-size:24px;margin:8px 0}
+#trailRescue .rs-map{width:100%;height:auto;stroke:none;fill:white;border-radius:14px;margin:12px 0}
+#trailRescue .rs-option{display:flex;width:100%;gap:12px;align-items:center;text-align:left;line-height:1.55;margin-bottom:8px}
+.rs-option b{color:#986127}
+.rs-tiger{width:80px;height:80px;border-radius:50%;float:right}
+@media(max-width:760px){
+.rs-intro{margin:0}
+.rs-mission{flex-direction:column;gap:8px}
+.rs-mission aside{width:min(100%,555px);padding:12px 16px}
+#trailRescue .rs-map{width:43%;float:right;margin:-16px 0 4px 4px}
+#trailRescue h3{font-size:17px}
+.rs-mission .rs-bag{clear:both;margin:4px 0 0}
+.rs-body{padding:10px}
+.rs-bar{padding:9px 10px;gap:4px}
+#trailRescue button{padding:11px 8px;font-size:13px}
+#trailRescue .rs-grid button{padding:10px 0;font-size:12px}
+.rs-bag span{padding:4px;font-size:10px}
+.rs-paper{padding:18px}
+#trailRescue p{font-size:14px;margin:8px 0 12px}
+.rs-grid i{font-size:24px}
+.rs-line{font-size:12px}
+}
+.rs-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#trailRescue .rs-pad button{background:#ffffff22;color:white}
+#trailRescue .rs-pad button:last-child{background:#d8f638;color:#073e34}
+#trailRescue output{display:block;text-align:center;letter-spacing:7px;font-size:28px;margin:12px}
+.rs-fix{position:relative}
+#trailRescue .rs-fix .rs-map{width:100%;margin:0;float:none;display:block}
+#trailRescue .rs-fix button{position:absolute;top:51.4%;left:53.6%;transform:translate(-50%,-50%);background:#fff2;width:46px;height:46px;border:2px solid white;border-radius:50%}
+.rs-fix button span{position:absolute;clip-path:inset(50%)}

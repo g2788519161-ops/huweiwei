@@ -1,130 +1,121 @@
-(() => {
-  const d = document.createElement('dialog');
-  d.id = 'fireGate';
-  d.setAttribute('aria-label','森林防火挑战 · 火种留山外');
-  document.body.append(d);
-  const items = [
-    ['打火机','<rect x="19" y="20" width="26" height="37" rx="5" fill="#fa6136"/><path fill="#ccd6ca" d="M19 23V10h15v7h11v6Z"/><circle cx="39" cy="12" r="5" fill="#879b92"/><path d="M25 30v17" stroke="white"/>'],
-    ['火柴','<g transform="rotate(35 32 32)"><rect x="15" y="12" width="23" height="43" rx="3" fill="#ffca53"/><path fill="#f56a39" d="M15 20h23v26H15z"/><path d="M49 15v39" stroke-width="6"/><path d="M49 15v39" stroke="#ffd998"/><ellipse cx="49" cy="13" rx="4" ry="7" fill="#ed442b"/></g>'],
-    ['烟花','<g transform="rotate(30 32 32)"><path d="M32 30v29M42 43q12 6 7 12"/><path fill="#fe573c" d="M21 20h22v24H21z"/><path fill="#ffc135" d="M14 20 32 3l18 17zM21 31l22-9v9l-22 9z"/></g>'],
-    ['水壶','<rect x="24" y="7" width="16" height="12" rx="3" fill="#258db0"/><rect x="17" y="18" width="30" height="39" rx="9" fill="#4bd6ee"/><path stroke="white" d="M24 28v15"/>'],
-    ['望远镜','<path fill="#6ebf92" d="M9 43l7-30h12l2 10h4l2-10h12l7 30Z"/><circle fill="#96ecfa" cx="19" cy="42" r="12"/><circle fill="#96ecfa" cx="45" cy="42" r="12"/><path d="M16 40l3-3m23 3 3-3" stroke="white"/>'],
-    ['帽子','<path fill="#83cc58" d="M9 39Q9 12 32 12t23 27Z"/><path fill="#4eab67" d="M9 37h46l6 9q-30 11-58 0Z"/><path d="M32 13q-10 6-9 23"/><circle cx="32" cy="11" r="3" fill="#ffcf63"/>']
-  ];
-  const icon = i => '<svg viewBox="0 0 64 64" stroke="#13453d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+items[i][1]+'</svg>';
-  d.innerHTML = '<div class="fg-wrap"><div class="fg-bar"><strong>森林防火挑战</strong><button data-g="pause">暂停</button><button data-g="exit">退出</button></div><div class="fg-road"><div class="fg-score"></div><div class="fg-drop"></div><div class="fg-box">寄存箱</div></div><div class="fg-tip" role="status"></div></div><div class="fg-cover"></div>';
-  const get = s => d.querySelector('.fg-'+s);
-  const road=get('road'), cover=get('cover'), drop=get('drop'), box=get('box');
-  let frame, mode, demo, queue, lane, start, elapsed, errors, done;
-  const btn = (a,t) => '<button data-g="'+a+'">'+t+'</button>';
-  function card(title,html,buttons) {
-    cover.hidden=false;
-    cover.innerHTML='<div><small>HU WEIWEI　 /　入山检查站</small><h2>'+title+'</h2>'+html+buttons+'</div>';
-    cover.querySelector('button').focus();
-  }
-  function move(n) {
-    lane=Math.max(0,Math.min(n,2));
-    box.style.left=(lane+.5)*100/3+'%';
-  }
-  function intro() {
-    mode='ready';
-    move(1);
-    drop.hidden=true;
-    get('score').textContent=get('tip').textContent='';
-    card('火种留山外','<p>点按或拖动寄存箱，接住这三种物品</p><div class="fg-list">'+[0,1,2].map(i=>'<div>'+icon(i)+items[i][0]+'</div>').join('')+'</div><p>遇到水壶、望远镜、帽子就移开。<br>也可以用 ← → 键换道，空格暂停。</p>',btn('play','开始挑战')+btn('demo','看演示')+btn('exit','返回'));
-  }
-  function run(auto){
-    demo=auto;
-    queue=[];
-    for(let r=0;r<(demo?1:2);r++){
-      const pool=[0,1,2,3,4,5];
-      while(pool.length)queue.push([pool.splice(Math.floor(Math.random()*pool.length),1)[0],Math.floor(Math.random()*3)]);
-    }
-    if(auto)queue=[[0,0],[3,0],[2,2]];
-    done=0; errors=[]; move(1);
-    get('tip').textContent=demo?'演示中 · 观察寄存箱的位置':'接住火种，避开日用品';
-    nextDrop();
-  }
-  function nextDrop(){
-    if(done===queue.length){
-      mode='end';
-      if(demo)return intro();
-      const review=[...new Set(errors)];
-      card(errors.length?'巡检完成':'全对！山林守护者','<p>正确判断 '+(done-errors.length)+' / '+done+'</p><p>'+(review.join('　')||'所有火种都留在了山外。')+'</p>',btn('play','再玩一局')+btn('exit','返回'));
-      return;
-    }
-    const [i,x]=queue[done];
-    get('score').textContent=(demo?'演示':'正确 '+(done-errors.length))+'　·　第 '+(done+1)+' / '+queue.length+' 件';
-    drop.innerHTML=icon(i)+'<b>'+items[i][0]+'</b>';
-    drop.style.left=(x+.5)*100/3+'%';
-    drop.style.transform='none';drop.style.top='38px';
-    drop.hidden=false;
-    elapsed=0;
-    resume();
-  }
-  function resume(){
-    cover.hidden=true;
-    d.focus({preventScroll:true});
-    mode='run';
-    start=performance.now()-elapsed;
-    frame=requestAnimationFrame(tick);
-  }
-  function tick(now){
-    const [i,x]=queue[done];
-    const p=Math.max(0,(now-start)/(demo?2100:2450-done*95));
-    if(demo && p>.36)move(i<3?x:(x+1)%3);
-    drop.style.transform='translateY('+Math.min(p,1)*(box.offsetTop-drop.offsetHeight-38)+'px)';
-    if(p<1){frame=requestAnimationFrame(tick);return}
-    const ok=(x===lane)===(i<3);
-    const label=items[i][0];
-    if(!ok)errors.push((i<3?'漏拦':'误收')+label);
-    get('tip').textContent=(ok?'✓ 正确　':'✗ 注意　')+label+(i<3?'要留在山外':'可以放行');
-    get('tip').style.color=ok?'#dcff64':'#ffb191';
-    drop.hidden=true;
-    mode='feedback';
-    done++;
-    start=now;
-    function wait(t){
-      if(t-start>=800)nextDrop();
-      else frame=requestAnimationFrame(wait);
-    }
-    frame=requestAnimationFrame(wait);
-  }
-  function pause(){
-    if(mode==='feedback'){
-      cancelAnimationFrame(frame);
-      nextDrop();
-    }
-    if(mode!=='run')return;
-    elapsed=performance.now()-start;
-    cancelAnimationFrame(frame);
-    mode='paused';
-    card('巡检暂停','<p>已检查 '+done+' 件</p>',btn('resume','继续')+btn('play','重玩')+btn('exit','退出'));
-  }
-  d.onclick=e=>{
-    const a=e.target.dataset.g;
-    if(a==='exit')d.close();
-    if(a==='pause')pause();
-    if(a==='resume')resume();
-    if(a==='play'||a==='demo'){get('tip').style.color='';run(a==='demo')}
-  };
-  d.onkeydown=e=>{
-    if(e.code==='Space' && ['run','feedback','paused'].includes(mode)){
-      e.preventDefault();
-      if(!e.repeat)mode==='paused'?resume():pause();
-    } else if(!demo && mode==='run' && ['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();move(lane+(e.key==='ArrowLeft'?-1:1));
-    }
-  };
-  function point(e){
-    const rect=road.getBoundingClientRect();
-    if(!demo && mode==='run')move(Math.floor((e.clientX-rect.left)*3/rect.width));
-  }
-  road.onpointerdown=e=>{road.setPointerCapture(e.pointerId);point(e)};
-  road.onpointermove=e=>{if(road.hasPointerCapture(e.pointerId))point(e)};
-  document.addEventListener('visibilitychange',()=>{if(d.open&&document.hidden)pause()});
-  d.onclose=()=>{if(!d.open){cancelAnimationFrame(frame);mode='off'}};
-  window.HWWGame={open(){cancelAnimationFrame(frame);d.showModal();intro()}};
+(()=>{
+ const d=document.createElement('dialog');d.id='trailRescue';d.setAttribute('aria-label','森林防火挑战 · 青山救援');document.body.append(d);
+ const gear=[
+ ['手机','📱','报警并保持联络'],['步道图','🗺️','核对编号和位置'],['饮用水','💧','安全处补充水分'],['哨子','📣','协助救援队定位'],['充电宝','🔋','维持必要通话'],['手电筒','🔦','天暗后发信号'],['相机','📷','记录风景'],['零食','🍎','补充能量'],['打火机','🔥','火种禁止进山'],['烟花','🧨','火种禁止进山'],['野炊炉','🍳','林区不生火'],['香烟','🚬','林区禁止吸烟']
+ ];
+ const gearOrder=()=>gear.map((_,i)=>i).sort(()=>Math.random()-.5);
+ const btn=(act,label,cl='')=>'<button data-r="'+act+'" class="'+cl+'">'+label+'</button>';
+ const safe='演练不会拨打真实电话。遇到实际火情，优先远离危险并及时报警，听从现场指挥。';
+ const scene=['gate','report','lookout','fire','camp','camp','gate'];
+ const stages=['入山准备','发现烟柱','报告位置','选择撤离路线','集合点联络','引导救援','平安会合'];
+ let dial="",contact=false,bag,phase,order,seconds,timer,paused,feedback,errors,first,done,night,post,layout,remaining,points,spent;
+ function stop(){clearInterval(timer)}
+ function frame(title,body,n=0){
+ d.style.backgroundImage='linear-gradient(90deg,#001d1e3b,#00232291),url(assets/'+scene[n]+'-compact.webp)';
+ d.innerHTML=`<div class="rs-bar"><strong>森林防火挑战</strong>${phase===0?btn('pause',paused?'继续':'暂停'):''}${phase>=0?btn('again','重玩'):''}${btn('exit','退出')}</div><div class="rs-body">${body}</div>`;
+ }
+ function intro(){
+ stop();phase=-1;
+ frame('',`<section class="rs-paper rs-intro"><small>青山步道　/　森林草原防火演练</small><h2>等到虎威威</h2><p>你和两名同伴在开放步道远足。用 <b>60 秒</b>装好 5 件物资，优先带手机、步道图和饮用水，再一起应对山火，抵达救援集合点。</p><div class="rs-line">01　收拾背包　 →　 02　撤离险区　 →　 03　救援会合</div>${btn('begin','开始 60 秒备物　→','rs-main')}${btn('free','不限时练习')}<footer>${safe}</footer></section>`)
+ }
+ function start(free){
+ stop();phase=0;paused=false;seconds=free?null:60;bag=[];errors=[];order=gearOrder();points=0;spent=[];night=Math.random()>.5;post=['松岭 03','青溪 07','云杉 12'][Math.floor(Math.random()*3)];layout=Math.random()<.5;
+ feedback='轻点装入，再点取出。火种和野炊炉留在山外。';pack();
+ if(!free)timer=setInterval(()=>{if(!paused&&phase===0){seconds--;if(seconds<=0)leave();else d.querySelector('.rs-clock').textContent=seconds+' 秒'}},1000)
+ }
+ function inventory(){
+ return '<div class="rs-bag">'+Array.from({length:5},(_,j)=>{
+ const i=bag[j];return '<span class="'+(spent.includes(i)?'rs-used':'')+'">'+(i==null?'＋':gear[i][1]+' '+gear[i][0])+'</span>'}).join('')+'</div>'
+ }
+ function pack(){
+ if(paused)return frame('',`<section class="rs-paper"><h2>备物暂停</h2>${btn('pause','继续整理','rs-main')}</section>`);
+ frame('',`<section class="rs-paper rs-pack"><small>入山检查站　/　01</small><h2>准备背包 <b class="rs-clock">${seconds===null?'练习':seconds+' 秒'}</b></h2>
+ <div class="rs-grid">${order.map(i=>btn('gear'+i,'<i>'+gear[i][1]+'</i>'+gear[i][0],bag.includes(i)?'chosen':'')).join('')}</div>
+ <div class="rs-msg" role="status">${feedback}</div>${inventory()}${btn('leave','检查完毕，出发 →','rs-main')}</section>`)
+ }
+ function take(i){
+ if(i>=8){feedback='✕ '+gear[i][0]+'不能带入。'+gear[i][2]+'。';if(!errors.includes(feedback))errors.push(feedback)}
+ else if(bag.includes(i)){bag.splice(bag.indexOf(i),1);feedback='已取出'+gear[i][0]}
+ else if(bag.length>=5)feedback='背包已满，先取出一件。';
+ else{bag.push(i);feedback=gear[i][0]+'　·　'+gear[i][2]}
+ pack()
+ }
+ function leave(){
+ stop();
+ if(!bag.includes(0)||!bag.includes(1)||!bag.includes(2)){
+   phase=7;
+   const missed=[0,1,2].filter(i=>!bag.includes(i)).map(i=>gear[i][0]);
+   frame('', '<section class="rs-paper"><small>检查站 · 同伴提醒</small><h2>还缺少必备物品</h2>'+inventory()+'<p>先带好手机、步道图和饮用水。你还缺'+missed.join('、')+'。队友可以借你，腾出背包位置再出发。</p>'+btn('supply','补齐物资','rs-main')+btn('free','重新整理')+'</section>');return
+ }
+ contact=false;dial='';phase=1;remaining=5;feedback='';first=true;done=false;round()}
+ function caseData(){
+ const has=i=>bag.includes(i);
+ return [
+ null,
+ ['林间出现烟柱','前方山坡冒出浓烟，风正把烟吹向步道。同行的两名伙伴还在身旁。',has(0)?'提醒同伴远离烟火，安全时拨 119':'提醒同伴撤离，请同行者立即拨 119','靠近烟柱拍照，确认火势','取水去扑火','游客应先避险、及时报警，不靠近火场，不参加扑救。',0],
+ ['说清我们在哪里',has(1)?'你展开步道图，对照路牌。接警员询问位置和人数。':'同伴读出身边的路牌编号。接警员询问位置和人数。',post+'，北坡有烟，我们共 3 人','只说山里着火了就挂断','先绕到烟柱旁，测量火场大小','说明所在地区、步道编号、烟火方位、人数及联系方式，按接警员指示行动。',1],
+ ['选一条撤离路线','救援人员确认图上标出的广场仍安全，通往广场的横向道路畅通。西侧火势向东蔓延。','沿指引横向撤离到开阔广场','向上跑到山顶看火势','顺着火势往东进入密林','远离火线和浓烟，不向山顶或狭谷跑。路线要根据现场火势及救援指引选择。',null],
+ ['三人抵达集合点','你们已到指定广场，暂时远离火场。手机只剩 8% 的电，救援队要求保持联络。',has(4)?'接上充电宝，报告三人位置和状态':'开启省电模式，报告位置并保持联络','直播山火，等网友帮忙','分头回林中寻找遗落的物品','在确认安全的位置清点同伴，补充饮水、保持通信。若火势变化，及时更新位置，按指挥转移。',4],
+ ['虎威威正在靠近',night?'天色渐暗，队员请你们从安全集合点发出信号。':'远处传来救援队的呼喊，队员请你们示意位置。',night&&has(5)?'按要求用手电筒示意':has(3)?'在集合点吹哨回应':'一起挥手呼喊，向队员确认位置','点燃枯枝制造烟雾','翻过隔离带迎接队员','在安全处用声音、手势或灯光示意，绝不用明火。跟随救援队离开。',night&&has(5)?5:3]
+ ][phase]
+ }
+ function diagram(){
+ let y=layout?30:174;
+ return `<svg class="rs-map" viewBox="0 0 360 210" aria-label="演练路线示意图"><defs><pattern id="rTrees" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M5 21L12 6L19 21" stroke="#b4de83" stroke-width="3" opacity=".23"/></pattern></defs><rect width="360" height="210" fill="#124638"/><rect width="360" height="210" fill="url(#rTrees)"/><path d="M8 82Q60 39 110 89T160 150L0 186" fill="#db552a"/><path d="M80 107h64l-11-9m11 9-11 9" fill="none" stroke="#fff" stroke-width="3"/><text x="28" y="110">火势</text><path d="M193 108L284 108L315 125M193 108L210 ${y}H265" stroke="#fff6" stroke-width="7" stroke-linejoin="round" fill="none"/><path d="M193 108L210 ${y}H265" stroke="#d8f638" stroke-width="5" stroke-dasharray="7 5" fill="none"/><rect x="248" y="${y-19}" rx="10" width="104" height="38" fill="#d8f638"/><text x="257" y="${y+5}" style="fill:#073e34">开阔广场</text><text x="280" y="94">密林</text><text x="143" y="${layout?151:80}">${post}</text><circle cx="${phase>3?243:193}" cy="${phase>3?y:108}" r="8" fill="white" stroke="#0098cd" stroke-width="4"/></svg>`
+ }
+ function phone(){
+ frame('', '<div class="rs-mission"><aside><small>模拟通话　/　不会拨出</small><h3>火警电话</h3><output>'+(dial||'— — —')+'</output><div class="rs-pad">'+['1','2','3','4','5','6','7','8','9','清除','0','呼叫'].map(x=>btn('dial'+x,x)).join('')+'</div></aside><section class="rs-paper"><small>报告火情</small><h2>现在拨哪个号码？</h2><p>你们已远离烟火。请用背包里的手机拨打火警电话，准备说明所在地区和步道标记。</p>'+inventory()+'<div class="rs-msg" role="status">'+feedback+'</div>'+btn('help','提示')+'</section></div>',1)
+}
+function locate(){
+ frame('', '<section class="rs-paper"><small>模拟报警 · 步道图</small><h2>标出你的位置</h2><p>接警员正在确认位置。轻点图中你们所在的蓝边白点，核对身旁的路牌。</p><div class="rs-fix">'+diagram()+btn('pin','<span>我在这里</span>')+'</div><div class="rs-msg">'+feedback+'</div></section>',2)
+}
+function signal(){
+ const ids=bag.filter(i=>i===3||i===5||i===0);
+ frame('', '<section class="rs-paper"><small>指定集合点　/　'+(night?'夜间':'白天')+'</small><h2>发出会合信号</h2><p>虎威威已经到达广场另一侧。请用背包中合适的物品回应队员。</p>'+ids.map(i=>btn('signal'+i,gear[i][1]+'　'+['拨电话报告位置','','','吹哨回应','','按指引闪灯示意'][i],'rs-option')).join('')+'</section>',5)
+}
+function round(){
+ const [title,desc,a,b,c,tip,item]=caseData();
+ if(first)order=[0,1,2].sort(()=>Math.random()-.5);
+ frame('',`<div class="rs-mission"><aside><small>救援记录　 /　 ${phase} · 05</small><h3>${stages[phase]}</h3>${diagram()}<div>同行 3 人　·　已完成 ${5-remaining} / 5</div>${inventory()}</aside><section class="rs-paper"><small>青山步道　/　${post}</small><h2>${title}</h2><p>${desc}</p>
+ ${done?'<div class="rs-lesson">✓ '+a+'<p>'+tip+'</p></div>'+btn('next',phase===5?'与虎威威会合':'继续行动 →','rs-main'):order.map((i,j)=>btn('answer'+i,'<b>'+('ABC'[j])+'</b>'+[a,b,c][i],'rs-option')).join('')+'<div role="status" class="rs-msg">'+feedback+'</div>'}</section></div>`,phase)
+ }
+ function answer(i){
+ if(done)return;
+ const data=caseData();
+ if(i!==0){if(first)errors.push(data[0]+' · '+data[5]);first=false;feedback='再想一想。'+data[5];round();return}
+ done=true;remaining--;if(first)points++;
+ if(bag.includes(data[6]))spent.push(data[6]);if(phase===4&&bag.includes(2))spent.push(2);if(phase===1&&!contact){feedback="";phone();return}if(phase===5){spent=spent.filter(i=>i!==3&&i!==5);signal();return}
+ round()
+ }
+ function finish(){
+ phase=6;
+ frame('',`<section class="rs-paper"><img class="rs-tiger" alt="虎威威" src="assets/cheer.webp"><small>救援完成　/　3 人平安</small><h2>跟着虎威威下山</h2><p>救援队核对人数，带大家离开险区。首次判断正确 ${points} / 5，使用了 ${spent.length} 件物资。</p>${inventory()}<div class="rs-lesson">${errors.length?'复盘<p>'+errors.join('</p><p>')+'</p>':'全程判断正确！进山不带火种，遇险远离烟火，及时报警。'}</div>${btn('begin','再玩一局','rs-main')}${btn('exit','返回')}<footer>${safe}</footer></section>`,6)
+ }
+ d.onclick=e=>{
+ let b=e.target.closest('[data-r]');if(!b)return;
+ let k=b.dataset.r;
+ if(k==='exit')d.close();
+ if(k==='again')intro();
+ if(k==='pause'){paused=!paused;pack()}
+ if(k==='begin'||k==='free')start(k==='free');
+ if(k.startsWith('gear'))take(+k.slice(4));
+ if(k==='leave')leave();if(k==='supply'){bag=[0,1,2,...bag.filter(i=>i>2)].slice(0,5);leave()}
+ if(k.startsWith('answer'))answer(+k.slice(6));
+ if(k==='help'){feedback='火警电话是 119。';phone()}
+ if(k.startsWith('dial')){
+ const key=k.slice(4);
+ if(key==='清除'){dial='';feedback=''}
+ else if(key==='呼叫'){
+ if(dial==='119'||dial==='12119'){contact=true;round();return}
+ feedback='演练请拨 119。';dial='';if(!errors.includes(feedback))errors.push(feedback)
+ }else if(dial.length<5)dial+=key;
+ phone()
+ }
+ if(k==='pin'){feedback='路牌已确认：'+post;round()}
+ if(k.startsWith('signal')){const i=+k.slice(6);if(!spent.includes(i))spent.push(i);finish();return}
+ if(k==='next'){if(phase===5)return finish();phase++;done=false;feedback='';first=true;if(phase===2)return locate();round()}
+ };
+ d.onclose=stop;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open&&phase===0){paused=true;pack()}});
+ window.HWWGame={open(){intro();d.showModal()}}
 })();
-
-

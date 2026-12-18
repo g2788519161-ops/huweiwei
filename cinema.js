@@ -5,7 +5,7 @@
     { name: '防火检查员', time: '00:31', focus: '75%', color: '#dcff42',
       question: '打开背包，看看哪些东西要留在山外？' },
     { name: '防火宣传员', time: '00:34', focus: '85%', color: '#ffd155',
-      question: '在山路上遇到虎威威，听听它的防火提醒。' },
+      question: '在山路上向游客宣传森林防火知识' },
     { name: '巡山护林员', time: '00:28', focus: '18%', color: '#a4eac4',
       question: '顺着虎威威的目光，找找林间升起的烟。' },
     { name: '森林消防员', time: '00:35', focus: '83%', color: '#ff994f',
