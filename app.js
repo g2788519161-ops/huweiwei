@@ -339,9 +339,9 @@ function loadPart(name, extension) {
     const node = document.createElement(isStyle ? 'link' : 'script');
     if (isStyle) {
       node.rel = 'stylesheet';
-      node.href = id + '?v=forest5';
+      node.href = id + '?v=forest6';
     } else {
-      node.src = id + '?v=forest5';
+      node.src = id + '?v=forest6';
     }
     node.onload = resolve;
     node.onerror = () => {

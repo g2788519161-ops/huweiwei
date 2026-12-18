@@ -784,7 +784,7 @@
       showPage(pagesByKey[event.key]);
     }
   };
-  reader.onclose = () => {
+  reader.onclose = () => { if(reader.open)return;
     clearTimeout(toastTimer);
     gesture = null;
     touches.clear();
@@ -802,4 +802,5 @@
     }
   };
 })();
+
 
