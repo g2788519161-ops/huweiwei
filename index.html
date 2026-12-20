@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>虎威威 · 绿水青山守护者</title>
-<meta name="theme-color" content="#073e34"><meta name="description" content="和虎威威一起穿过林海，寻找四枚巡护印章。"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSIjRkY3ODE1Ij48ZWxsaXBzZSBjeD0iMTMiIGN5PSI0MyIgcng9IjExIiByeT0iMTYiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAxMyA0MykiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSIyMiIgcng9IjEyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKC0xMiAzNSAyMikiLz48ZWxsaXBzZSBjeD0iNjUiIGN5PSIyMiIgcng9IjEyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDEyIDY1IDIyKSIvPjxlbGxpcHNlIGN4PSI4NyIgY3k9IjQzIiByeD0iMTEiIHJ5PSIxNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjUgODcgNDMpIi8+PHBhdGggZD0iTTIwIDc4UTIwIDcwIDMyIDU5QzM5IDUzIDM4IDQyIDUwIDQyQzYyIDQyIDYxIDUzIDY4IDU5UTgwIDcwIDgwIDc4QzgwIDk0IDY2IDk2IDU0IDkwTDU0IDg0TDY5IDg0TDU4IDcxSDY1TDU1IDYwSDYxTDUwIDQ3TDM5IDYwSDQ1TDM1IDcxSDQyTDMxIDg0SDQ2VjkwQzM0IDk2IDIwIDk0IDIwIDc4WiIvPjwvZz48L3N2Zz4="><meta name="hww-build" content="forest6">
+<meta name="theme-color" content="#073e34"><meta name="description" content="和虎威威一起穿过林海，寻找四枚巡护印章。"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSIjRkY3ODE1Ij48ZWxsaXBzZSBjeD0iMTMiIGN5PSI0MyIgcng9IjExIiByeT0iMTYiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAxMyA0MykiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSIyMiIgcng9IjEyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKC0xMiAzNSAyMikiLz48ZWxsaXBzZSBjeD0iNjUiIGN5PSIyMiIgcng9IjEyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDEyIDY1IDIyKSIvPjxlbGxpcHNlIGN4PSI4NyIgY3k9IjQzIiByeD0iMTEiIHJ5PSIxNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjUgODcgNDMpIi8+PHBhdGggZD0iTTIwIDc4UTIwIDcwIDMyIDU5QzM5IDUzIDM4IDQyIDUwIDQyQzYyIDQyIDYxIDUzIDY4IDU5UTgwIDcwIDgwIDc4QzgwIDk0IDY2IDk2IDU0IDkwTDU0IDg0TDY5IDg0TDU4IDcxSDY1TDU1IDYwSDYxTDUwIDQ3TDM5IDYwSDQ1TDM1IDcxSDQyTDMxIDg0SDQ2VjkwQzM0IDk2IDIwIDk0IDIwIDc4WiIvPjwvZz48L3N2Zz4="><meta name="hww-build" content="forest7">
 <link rel="preload" as="image" href="assets/lookout-compact-fast.webp" media="(max-width:780px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/lookout-fast.webp" media="(min-width:781px)" fetchpriority="high">
 <style>*{box-sizing:border-box}html{color-scheme:dark;--lime:#d8f638;--paper:#fff9e9;--green:#073e34;--edge:clamp(26px,4.5vw,94px);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}body{color:var(--paper);background:#042c25;margin:0}body,main{height:100vh;height:100dvh;overflow:hidden}button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.25;text-decoration:none;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid orange;outline-offset:4px}button{transition:transform .25s,background .25s,color .25s}button:active{transform:scale(.95)}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
@@ -146,6 +146,30 @@ html{--edge:5.2vw}header{top:max(14px,env(safe-area-inset-top))}.brand span{disp
 @media(max-width:350px) and (orientation:portrait){
 #world header .brand img,#world header #gyro svg{display:none}
 }
+
+#world[data-scene="0"] .actions .challenge {
+  display:inline-flex;align-items:center;gap:10px;padding:9px 13px;min-height:56px;
+  border:1px solid #ffe0ad;border-radius:15px;background:linear-gradient(145deg,#ffdb9a,#ff9b4b);
+  color:#412205;text-align:left;box-shadow:0 4px 0 #a54b1d,0 10px 30px #081d1bb5;backdrop-filter:none;
+}
+#world[data-scene="0"] .actions .challenge:hover {background:#ffefca}
+#world .challenge strong,#world .challenge small {display:block;white-space:nowrap}
+#world .challenge strong {font-size:clamp(14px,1.12vw,19px);line-height:1.3}
+#world .challenge small {font-size:11px;line-height:1.45;margin-top:2px;color:#673911}
+#world .challenge .game-icon {display:grid;place-items:center;background:#642e0d;color:#fff7e6;border-radius:10px;width:32px;height:32px;font-size:13px}
+#world .challenge .game-arrow {font-size:16px;margin-left:3px}
+#world[data-scene="0"] .actions .primary {background:#0b392fed;color:#fff9e9;border:1px solid #fff8;box-shadow:0 3px 15px #06231b6f}
+#world :is(.challenge,.primary):focus-visible {outline:3px solid white;outline-offset:4px}
+@media(max-width:385px),(max-height:540px) {
+  #world[data-scene="0"] .actions .challenge {padding:7px 10px;gap:6px;min-height:48px}
+  #world .challenge .game-arrow {display:none}
+  #world .challenge .game-icon {width:25px;height:25px}
+}
+
+.gallery-heading {margin:20px 0 0;color:#073e34}
+.rescue-prints {grid-template-columns:repeat(3,minmax(0,1fr))}
+.rescue-prints img {width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:420px) {.rescue-prints .print {font-size:13px}}
 </style></head><body>
 <svg style="position:absolute;height:0;width:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="trail" viewBox="0 0 24 24"><path d="M2 17 8 6l5 8 3-5 6 10H2Z M6 10l3 1 2-1"/></symbol>
@@ -394,7 +418,18 @@ function modal(html){panel.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrol
 function closePanel(){dlg.close();panel.replaceChildren();lock=false}
 dlg.addEventListener('cancel',e=>{e.preventDefault();closePanel()});dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
 
-function gallery(){modal(head('FLOATING ISLANDS','森林浮岛画廊','轻触一座岛，看看虎威威今天去了哪里。')+'<div class="islands">'+prints.map((t,i)=>button('<img src="assets/poster'+i+'.webp" alt=""><b>'+t+'</b>','print','print',i)).join('')+'</div>')}
+const rescuePrints = [['patrol','山路巡查'],['fire','专业灭火'],['rescue','水空协作']];
+function gallery(){
+ const patrolCards = prints.map((t,i)=>button('<img src="assets/poster'+i+'.webp" alt=""><b>'+t+'</b>','print','print',i)).join('');
+ const rescueCards = rescuePrints.map(([key,title],i)=>button('<img src="assets/chapter-'+key+'.webp" loading="lazy" alt=""><b>'+title+'</b>','rescuePrint','print',i)).join('');
+ modal(head('FOREST PATROL','虎威威画廊','')+'<h3 class="gallery-heading">救援行动</h3><div class="islands rescue-prints">'+rescueCards+'</div><h3 class="gallery-heading">森林浮岛</h3><div class="islands">'+patrolCards+'</div>');
+}
+function rescuePrint(n){
+ const entry=rescuePrints[n];
+ if(!entry)return gallery();
+ const [key,title]=entry;
+ modal('<div class="fullArt"><img src="assets/chapter-'+key+'.webp" alt="'+title+'"><div>'+head('救援行动',title,'')+button('玩森林防火游戏','game','more')+button('回到画廊','gallery','more light')+'</div></div>');
+}
 function poster(n){modal('<div class="fullArt"><img src="assets/poster'+n+'.webp" alt="'+prints[n]+'"><div>'+head('FOREST PATROL',prints[n],sentences[n])+button('下一张','print','more',(n+1)%4)+button('回到画廊','gallery','more light')+'</div></div>')}
 function pass(){modal(head('PATROL PASSPORT','我的巡护印章','已经收集 '+marks.length+' 枚。'+(marks.length===4?'四站任务全部完成，给自己留张纪念卡吧。':'点击印章前往对应的巡护站点。'))+'<div class="stamps">'+route.slice(1).map((r,i)=>button(stamp(i+1)+r[1]+'<small>'+(marks.includes(i+1)?'已收集':'待探索')+'</small>','jump',marks.includes(i+1)?'earned':'unearned',i+1)).join('')+'</div><div class="panelBottom">'+button(marks.length===4?'制作纪念卡':'去下一站','next')+button('回到瞭望塔','home','more light')+button('重玩巡护','restart','more light')+'</div>')}
 function next(){if(marks.length===4){souvenir();return}let order=[1,2,3,4].map(v=>(index+v-1)%4+1);go(order.find(n=>!marks.includes(n)))}
@@ -431,11 +466,10 @@ function render() {
   const action = index ? (marks.includes(index) ? '已盖章 · 再体验' : station[8]) :
     (marks.length === 4 ? '查看纪念卡' : marks.length ? '继续巡护' : '开始巡护');
   const start = button('<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSIjRkY3ODE1Ij48ZWxsaXBzZSBjeD0iMTMiIGN5PSI0MyIgcng9IjExIiByeT0iMTYiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAxMyA0MykiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSIyMiIgcng9IjEyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKC0xMiAzNSAyMikiLz48ZWxsaXBzZSBjeD0iNjUiIGN5PSIyMiIgcng9IjEyIiByeT0iMTciIHRyYW5zZm9ybT0icm90YXRlKDEyIDY1IDIyKSIvPjxlbGxpcHNlIGN4PSI4NyIgY3k9IjQzIiByeD0iMTEiIHJ5PSIxNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjUgODcgNDMpIi8+PHBhdGggZD0iTTIwIDc4UTIwIDcwIDMyIDU5QzM5IDUzIDM4IDQyIDUwIDQyQzYyIDQyIDYxIDUzIDY4IDU5UTgwIDcwIDgwIDc4QzgwIDk0IDY2IDk2IDU0IDkwTDU0IDg0TDY5IDg0TDU4IDcxSDY1TDU1IDYwSDYxTDUwIDQ3TDM5IDYwSDQ1TDM1IDcxSDQyTDMxIDg0SDQ2VjkwQzM0IDk2IDIwIDk0IDIwIDc4WiIvPjwvZz48L3N2Zz4=" alt="">' + action, index ? 'task' : 'next', 'primary');
-  const challenge = button('<svg viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5Z M12 7l-4 7h8l-4-7v10"/></svg>森林防火挑战', 'game', 'challenge');
+  const challenge = button('<span class="game-icon" aria-hidden="true">▶</span><span><strong>玩森林防火游戏</strong><small>备物、报警、撤离救援</small></span><span class="game-arrow" aria-hidden="true">↗</span>', 'game', 'challenge');
   caption.innerHTML = '<div class="copy ' + (index ? 'mission' : '') + '">' +
     (index ? missionTitle : mainTitle) + '<div class="actions">' +
-    start + (index ? '' : challenge) + '</div></div>';
+    (index ? '' : challenge) + start + '</div></div>';
   mapbar();
 }
 
@@ -514,9 +548,9 @@ function loadPart(name, extension) {
     const node = document.createElement(isStyle ? 'link' : 'script');
     if (isStyle) {
       node.rel = 'stylesheet';
-      node.href = id + '?v=forest6';
+      node.href = id + '?v=forest7';
     } else {
-      node.src = id + '?v=forest6';
+      node.src = id + '?v=forest7';
     }
     node.onload = resolve;
     node.onerror = () => {
@@ -605,6 +639,7 @@ document.addEventListener('click', e => {
     }
     case 'close': return closePanel();
     case 'print': return poster(n);
+    case 'rescuePrint': return rescuePrint(n);
     case 'pass': return pass();
     case 'hello': return answer((face + 1) % faces.length);
     case 'task': return task();

@@ -140,3 +140,27 @@ html{--edge:5.2vw}header{top:max(14px,env(safe-area-inset-top))}.brand span{disp
 @media(max-width:350px) and (orientation:portrait){
 #world header .brand img,#world header #gyro svg{display:none}
 }
+
+#world[data-scene="0"] .actions .challenge {
+  display:inline-flex;align-items:center;gap:10px;padding:9px 13px;min-height:56px;
+  border:1px solid #ffe0ad;border-radius:15px;background:linear-gradient(145deg,#ffdb9a,#ff9b4b);
+  color:#412205;text-align:left;box-shadow:0 4px 0 #a54b1d,0 10px 30px #081d1bb5;backdrop-filter:none;
+}
+#world[data-scene="0"] .actions .challenge:hover {background:#ffefca}
+#world .challenge strong,#world .challenge small {display:block;white-space:nowrap}
+#world .challenge strong {font-size:clamp(14px,1.12vw,19px);line-height:1.3}
+#world .challenge small {font-size:11px;line-height:1.45;margin-top:2px;color:#673911}
+#world .challenge .game-icon {display:grid;place-items:center;background:#642e0d;color:#fff7e6;border-radius:10px;width:32px;height:32px;font-size:13px}
+#world .challenge .game-arrow {font-size:16px;margin-left:3px}
+#world[data-scene="0"] .actions .primary {background:#0b392fed;color:#fff9e9;border:1px solid #fff8;box-shadow:0 3px 15px #06231b6f}
+#world :is(.challenge,.primary):focus-visible {outline:3px solid white;outline-offset:4px}
+@media(max-width:385px),(max-height:540px) {
+  #world[data-scene="0"] .actions .challenge {padding:7px 10px;gap:6px;min-height:48px}
+  #world .challenge .game-arrow {display:none}
+  #world .challenge .game-icon {width:25px;height:25px}
+}
+
+.gallery-heading {margin:20px 0 0;color:#073e34}
+.rescue-prints {grid-template-columns:repeat(3,minmax(0,1fr))}
+.rescue-prints img {width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:420px) {.rescue-prints .print {font-size:13px}}

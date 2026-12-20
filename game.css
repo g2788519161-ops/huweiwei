@@ -56,3 +56,25 @@
 #trailRescue .rs-fix .rs-map{width:100%;margin:0;float:none;display:block}
 #trailRescue .rs-fix button{position:absolute;top:51.4%;left:53.6%;transform:translate(-50%,-50%);background:#fff2;width:46px;height:46px;border:2px solid white;border-radius:50%}
 .rs-fix button span{position:absolute;clip-path:inset(50%)}
+
+#trailRescue .rs-body {box-sizing:border-box}
+.rs-with-chapter .rs-body {max-width:1520px;gap:clamp(14px,2vw,32px);align-items:center}
+.rs-with-chapter .rs-chapter {
+  position:relative;flex:1 1 43%;min-width:0;margin:0;
+  border:1px solid #fff4;border-radius:22px;overflow:hidden;box-shadow:0 18px 55px #001b15a0;
+}
+.rs-with-chapter .rs-chapter img {display:block;width:100%;height:auto}
+.rs-with-chapter .rs-chapter figcaption {
+  position:absolute;bottom:0;inset-inline:0;padding:24px 17px 10px;
+  background:linear-gradient(transparent,#082922cf);font-size:14px;color:white;font-weight:700;
+}
+.rs-with-chapter .rs-intro {margin-left:0}
+.rs-with-chapter .rs-mission {flex:1 1 55%;min-width:0;flex-direction:column}
+.rs-with-chapter .rs-mission aside {width:min(100%,555px);padding:13px 18px}
+.rs-with-chapter .rs-mission aside .rs-map {width:42%;float:right;margin:0 0 4px 8px}
+.rs-with-chapter .rs-mission .rs-bag {clear:both}
+@media(max-width:800px),(max-aspect-ratio:1/1) {
+  .rs-with-chapter .rs-body {flex-direction:column;gap:12px}
+  .rs-with-chapter .rs-chapter,.rs-with-chapter .rs-mission {width:min(100%,555px);flex:auto}
+}
+@media(prefers-reduced-motion:reduce) {#trailRescue .rs-paper{animation:none}}

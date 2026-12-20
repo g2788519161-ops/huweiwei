@@ -7,12 +7,28 @@
  const btn=(act,label,cl='')=>'<button data-r="'+act+'" class="'+cl+'">'+label+'</button>';
  const safe='演练不会拨打真实电话。遇到实际火情，优先远离危险并及时报警，听从现场指挥。';
  const scene=['gate','report','lookout','fire','camp','camp','gate'];
+ const bundled = window.HWWGameMedia;
+ const chapterArt = {
+   patrol: ['山路巡查', '虎威威驾驶巡护车沿山路前进，远处山坡升起烟柱'],
+   fire: ['专业灭火', '穿着消防装备的虎威威在火场处置火情'],
+   rescue: ['水空协作', '虎威威在救援艇上联络空中队员，直升机正在作业']
+ };
+ function chapter(key) {
+   const [title, alt] = chapterArt[key];
+   const src = bundled?.[key] || 'assets/chapter-' + key + '.webp';
+   return '<figure class="rs-chapter"><img src="' + src + '" alt="' + alt +
+     '" width="1440" height="812"><figcaption>' + title + '</figcaption></figure>';
+ }
  const stages=['入山准备','发现烟柱','报告位置','选择撤离路线','集合点联络','引导救援','平安会合'];
  let dial="",contact=false,bag,phase,order,seconds,timer,paused,feedback,errors,first,done,night,post,layout,remaining,points,spent;
  function stop(){clearInterval(timer)}
  function frame(title,body,n=0){
- d.style.backgroundImage='linear-gradient(90deg,#001d1e3b,#00232291),url(assets/'+scene[n]+'-compact.webp)';
- d.innerHTML=`<div class="rs-bar"><strong>森林防火挑战</strong>${phase===0?btn('pause',paused?'继续':'暂停'):''}${phase>=0?btn('again','重玩'):''}${btn('exit','退出')}</div><div class="rs-body">${body}</div>`;
+ const art = phase === -1 ? 'patrol' : n === 3 ? 'fire' : n === 5 ? 'rescue' : '';
+ d.classList.toggle('rs-with-chapter', Boolean(art));
+ const tint = 'linear-gradient(135deg,#072e28,#164f40)';
+ d.style.backgroundImage = bundled || art ? tint :
+   'linear-gradient(90deg,#001d1e3b,#00232291),url(assets/'+scene[n]+'-compact.webp)';
+ d.innerHTML=`<div class="rs-bar"><strong>森林防火挑战</strong>${phase===0?btn('pause',paused?'继续':'暂停'):''}${phase>=0?btn('again','重玩'):''}${btn('exit','退出')}</div><div class="rs-body">${art ? chapter(art) : ''}${body}</div>`;
  }
  function intro(){
  stop();phase=-1;
@@ -89,7 +105,7 @@ function round(){
  }
  function finish(){
  phase=6;
- frame('',`<section class="rs-paper"><img class="rs-tiger" alt="虎威威" src="assets/cheer.webp"><small>救援完成　/　3 人平安</small><h2>跟着虎威威下山</h2><p>救援队核对人数，带大家离开险区。首次判断正确 ${points} / 5，使用了 ${spent.length} 件物资。</p>${inventory()}<div class="rs-lesson">${errors.length?'复盘<p>'+errors.join('</p><p>')+'</p>':'全程判断正确！进山不带火种，遇险远离烟火，及时报警。'}</div>${btn('begin','再玩一局','rs-main')}${btn('exit','返回')}<footer>${safe}</footer></section>`,6)
+ frame('',`<section class="rs-paper"><img class="rs-tiger" alt="虎威威" src="${bundled?.cheer || 'assets/cheer.webp'}"><small>救援完成　/　3 人平安</small><h2>跟着虎威威下山</h2><p>救援队核对人数，带大家离开险区。首次判断正确 ${points} / 5，使用了 ${spent.length} 件物资。</p>${inventory()}<div class="rs-lesson">${errors.length?'复盘<p>'+errors.join('</p><p>')+'</p>':'全程判断正确！进山不带火种，遇险远离烟火，及时报警。'}</div>${btn('begin','再玩一局','rs-main')}${btn('exit','返回')}<footer>${safe}</footer></section>`,6)
  }
  d.onclick=e=>{
  let b=e.target.closest('[data-r]');if(!b)return;

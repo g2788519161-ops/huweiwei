@@ -219,7 +219,18 @@ function modal(html){panel.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrol
 function closePanel(){dlg.close();panel.replaceChildren();lock=false}
 dlg.addEventListener('cancel',e=>{e.preventDefault();closePanel()});dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
 
-function gallery(){modal(head('FLOATING ISLANDS','森林浮岛画廊','轻触一座岛，看看虎威威今天去了哪里。')+'<div class="islands">'+prints.map((t,i)=>button('<img src="assets/poster'+i+'.webp" alt=""><b>'+t+'</b>','print','print',i)).join('')+'</div>')}
+const rescuePrints = [['patrol','山路巡查'],['fire','专业灭火'],['rescue','水空协作']];
+function gallery(){
+ const patrolCards = prints.map((t,i)=>button('<img src="assets/poster'+i+'.webp" alt=""><b>'+t+'</b>','print','print',i)).join('');
+ const rescueCards = rescuePrints.map(([key,title],i)=>button('<img src="assets/chapter-'+key+'.webp" loading="lazy" alt=""><b>'+title+'</b>','rescuePrint','print',i)).join('');
+ modal(head('FOREST PATROL','虎威威画廊','')+'<h3 class="gallery-heading">救援行动</h3><div class="islands rescue-prints">'+rescueCards+'</div><h3 class="gallery-heading">森林浮岛</h3><div class="islands">'+patrolCards+'</div>');
+}
+function rescuePrint(n){
+ const entry=rescuePrints[n];
+ if(!entry)return gallery();
+ const [key,title]=entry;
+ modal('<div class="fullArt"><img src="assets/chapter-'+key+'.webp" alt="'+title+'"><div>'+head('救援行动',title,'')+button('玩森林防火游戏','game','more')+button('回到画廊','gallery','more light')+'</div></div>');
+}
 function poster(n){modal('<div class="fullArt"><img src="assets/poster'+n+'.webp" alt="'+prints[n]+'"><div>'+head('FOREST PATROL',prints[n],sentences[n])+button('下一张','print','more',(n+1)%4)+button('回到画廊','gallery','more light')+'</div></div>')}
 function pass(){modal(head('PATROL PASSPORT','我的巡护印章','已经收集 '+marks.length+' 枚。'+(marks.length===4?'四站任务全部完成，给自己留张纪念卡吧。':'点击印章前往对应的巡护站点。'))+'<div class="stamps">'+route.slice(1).map((r,i)=>button(stamp(i+1)+r[1]+'<small>'+(marks.includes(i+1)?'已收集':'待探索')+'</small>','jump',marks.includes(i+1)?'earned':'unearned',i+1)).join('')+'</div><div class="panelBottom">'+button(marks.length===4?'制作纪念卡':'去下一站','next')+button('回到瞭望塔','home','more light')+button('重玩巡护','restart','more light')+'</div>')}
 function next(){if(marks.length===4){souvenir();return}let order=[1,2,3,4].map(v=>(index+v-1)%4+1);go(order.find(n=>!marks.includes(n)))}
@@ -256,11 +267,10 @@ function render() {
   const action = index ? (marks.includes(index) ? '已盖章 · 再体验' : station[8]) :
     (marks.length === 4 ? '查看纪念卡' : marks.length ? '继续巡护' : '开始巡护');
   const start = button('<img src="assets/paw.svg" alt="">' + action, index ? 'task' : 'next', 'primary');
-  const challenge = button('<svg viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5Z M12 7l-4 7h8l-4-7v10"/></svg>森林防火挑战', 'game', 'challenge');
+  const challenge = button('<span class="game-icon" aria-hidden="true">▶</span><span><strong>玩森林防火游戏</strong><small>备物、报警、撤离救援</small></span><span class="game-arrow" aria-hidden="true">↗</span>', 'game', 'challenge');
   caption.innerHTML = '<div class="copy ' + (index ? 'mission' : '') + '">' +
     (index ? missionTitle : mainTitle) + '<div class="actions">' +
-    start + (index ? '' : challenge) + '</div></div>';
+    (index ? '' : challenge) + start + '</div></div>';
   mapbar();
 }
 
@@ -339,9 +349,9 @@ function loadPart(name, extension) {
     const node = document.createElement(isStyle ? 'link' : 'script');
     if (isStyle) {
       node.rel = 'stylesheet';
-      node.href = id + '?v=forest6';
+      node.href = id + '?v=forest7';
     } else {
-      node.src = id + '?v=forest6';
+      node.src = id + '?v=forest7';
     }
     node.onload = resolve;
     node.onerror = () => {
@@ -430,6 +440,7 @@ document.addEventListener('click', e => {
     }
     case 'close': return closePanel();
     case 'print': return poster(n);
+    case 'rescuePrint': return rescuePrint(n);
     case 'pass': return pass();
     case 'hello': return answer((face + 1) % faces.length);
     case 'task': return task();
