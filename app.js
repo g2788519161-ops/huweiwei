@@ -347,11 +347,13 @@ function loadPart(name, extension) {
   const loaded = new Promise((resolve, reject) => {
     const isStyle = extension === 'css';
     const node = document.createElement(isStyle ? 'link' : 'script');
+    const version = name === 'wardrobe' ? 'forest9' : (isStyle ? 'forest7' : 'forest8');
+    const source = id + '?v=' + version;
     if (isStyle) {
       node.rel = 'stylesheet';
-      node.href = id + '?v=forest7';
+      node.href = source;
     } else {
-      node.src = id + '?v=forest8';
+      node.src = source;
     }
     node.onload = resolve;
     node.onerror = () => {
@@ -375,9 +377,9 @@ waitBox.onclick = event => {
   waitBox.close();
 };
 function moduleLoad(name) {
-  return Promise.all([loadPart(name, 'css'), loadPart(name, 'js'), name === 'wardrobe' ? loadPart('three','js') : null]);
+  return Promise.all([loadPart(name, 'css'), loadPart(name, 'js')]);
 }
-async function openSection(name, number) {
+async function openSection(name, number, view) {
   const ticket = ++pendingView;
   if (dlg.open) closePanel();
   if (name === 'home') return go(0);
@@ -395,7 +397,8 @@ async function openSection(name, number) {
     await moduleLoad(name);
     if (ticket !== pendingView) return;
     if (waitBox.open) waitBox.close();
-    window[key].open(number);
+    if (name === 'wardrobe') window[key].open(number, view);
+    else window[key].open(number);
     const active = document.querySelector('dialog[open]');
     if (active && name === 'cinema' && $('.sound').getAttribute('aria-pressed') === 'true') {
       aud.toggle();
@@ -412,12 +415,12 @@ async function openSection(name, number) {
 }
 window.openHWW = openSection;
 function openFromLink() {
-  const [name, part] = location.hash.slice(1).split('/');
+  const [name, part, view] = location.hash.slice(1).split('/');
   if (!Object.hasOwn(modules, name) && !['home', 'gallery'].includes(name)) return;
   if (world.inert) return;
   for (const active of document.querySelectorAll('dialog[open]')) active.close();
   const target = name === 'manual' ? part : ((name==='theatre'?/^(?:[0-9]|1[0-7])$/:/^[0-3]$/).test(part) ? Number(part) : undefined);
-  openSection(name, target);
+  openSection(name, target, view);
 }
 window.addEventListener('hashchange', openFromLink);
 document.addEventListener('click', e => {
