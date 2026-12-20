@@ -7,13 +7,13 @@
     { id: "back", title: "背面" }
   ];
   const scenes = [
-    { id: "ridge", title: "晴日山巅" },
+    { id: "patrol-path", title: "巡山路径", focusX: .42, focusY: .58 },
     { id: "fire-dawn", title: "火情现场", focusX: .10 },
     { id: "station", title: "消防中心", focusX: .42, focusY: 0 }
   ];
   const outfits = [
     {
-      id: "patrol", title: "日常巡护", backdrop: "ridge",
+      id: "patrol", title: "日常巡护", backdrop: "patrol-path",
       details: [
         [81, 6, "巡护帽", "橙色帽檐下露出三道虎纹，帽徽就在正中间。"],
         [72, 52, "巡护臂章", "臂章和帽徽用的是同一枚标记，侧身也能认出虎威威。"],

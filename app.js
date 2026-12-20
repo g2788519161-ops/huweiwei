@@ -347,7 +347,7 @@ function loadPart(name, extension) {
   const loaded = new Promise((resolve, reject) => {
     const isStyle = extension === 'css';
     const node = document.createElement(isStyle ? 'link' : 'script');
-    const version = name === 'wardrobe' ? 'forest9' : (isStyle ? 'forest7' : 'forest8');
+    const version = name === 'wardrobe' ? 'forest10' : (isStyle ? 'forest7' : 'forest8');
     const source = id + '?v=' + version;
     if (isStyle) {
       node.rel = 'stylesheet';

@@ -85,10 +85,6 @@
   height: 100%;
   pointer-events: none;
 }
-#wardrobe:is([data-scene="fire-dawn"], [data-scene="station"]) .wd-bg {
-  filter: none;
-  transform: none;
-}
 #wardrobe:is([data-scene="fire-dawn"], [data-scene="station"]) .wd-stage::before {
   background: linear-gradient(180deg, #1c100ea8, transparent 22%, transparent 69%, #150d0bc9);
 }
@@ -101,16 +97,12 @@
   z-index: -2;
   object-fit: cover;
   object-position: 50% 44%;
-  transform: scale(1.03);
-  filter: blur(2px);
   animation: wd-fade .42s ease-out;
 }
 #wardrobe .wd-stage::before {
   content: "";
   z-index: -1;
-  background:
-    radial-gradient(ellipse at center, #fffbc730 0%, transparent 65%),
-    linear-gradient(180deg, #001d22b8 0%, #052e2b10 34%, #031e1d10 62%, #001f1bb0 91%, #052f29ed);
+  background: linear-gradient(180deg, #001d22b8, transparent 22%, transparent 71%, #001f1b99 96%, #052f29bf);
 }
 #wardrobe .wd-heading {
   display: flex;
