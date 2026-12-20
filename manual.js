@@ -448,7 +448,7 @@
     picture.draggable = false;
     picture.alt = '虎威威视觉识别手册 · ' + name;
     picture.decoding = 'async';
-    picture.src = `assets/vi/${code}.webp?v=50`;
+    picture.src = `assets/vi/${code}.webp?v=${code === "26" ? "duty2" : "50"}`;
     art.append(picture);
     art.dataset.folio = code;
     art.style.backgroundPosition = strip.children[index].firstChild.style.backgroundPosition;
@@ -488,7 +488,7 @@
     };
     const region = hotspot(label, x, y, w, h, focus, 'vi-detail');
     const fragment = document.createElement('i');
-    fragment.style.backgroundImage = `url("assets/vi/${pages[current].code}.webp?v=50")`;
+    fragment.style.backgroundImage = `url("assets/vi/${pages[current].code}.webp?v=${pages[current].code === "26" ? "duty2" : "50"}")`;
     fragment.style.backgroundSize = `${160000 / w}% ${100000 / h}%`;
     fragment.style.backgroundPosition = `${100 * x / (1600 - w)}% ${100 * y / (1000 - h)}%`;
     region.append(fragment);

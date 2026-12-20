@@ -26,7 +26,7 @@
   names[0]='你好'; names[4]='感谢';
   const all=faces.map((_,i)=>i);
   const groups=[all,all.slice(0,10),all.slice(10)];
-  const poster=i=>'assets/'+faces[i]+'.webp';
+  const poster=i=>'assets/'+faces[i]+'.webp'+(faces[i]==='duty'?'?v=duty2':'');
   let list=all, current=0, startX, wheelTime=0, serial=0;
   const pad=n=>String(n).padStart(2,'0');
   function playClip(){
@@ -56,7 +56,7 @@
     [...strip.children].forEach((btn,j)=>btn.setAttribute('aria-pressed',j===n));
     center();
     video.poster=poster(i);
-    video.src='assets/'+faces[i]+'.mp4';
+    video.src='assets/'+faces[i]+'.mp4'+(faces[i]==='duty'?'?v=duty2':'');
     q('.es-main i').style.transform='scaleX(0)';
     if(!reduce.matches)q('.es-main').animate([{opacity:.5,transform:'translateY(12px) scale(.96)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
     playClip();
